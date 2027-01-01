@@ -17,8 +17,8 @@
       --border: #30363d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 20px; display: flex; justify-content: center; }
-    .container { max-width: 880px; width: 100%; }
+    body { background: var(--bg); color: var(--text); padding: clamp(10px,2.2vw,28px); display: flex; justify-content: center; }
+    .container { max-width: 1180px; width: 100%; }
 
     /* Hero Banner (Fusão Ultimato + Doomsday) */
     .hero-banner {
@@ -165,6 +165,7 @@
     .card .title{font-weight:650;line-height:1.35}
     .badge.other{background:rgba(56,139,253,.14);color:#79c0ff;border:1px solid rgba(56,139,253,.35)}
     .badge.priority{background:rgba(210,153,34,.13);color:#e3b341;border:1px solid rgba(210,153,34,.3)}
+    @media(max-width:760px){.container{max-width:100%}}
     @media(max-width:600px){.controls-box .ctrl-row{grid-template-columns:1fr;gap:6px}.audio-controls{grid-template-columns:1fr}.audio-controls audio{grid-column:auto}}
 
 
@@ -235,15 +236,15 @@
     .title-modal-bg{display:none;position:fixed;inset:0;z-index:1500;background:rgba(2,5,9,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:clamp(10px,3vw,28px);overflow-y:auto;align-items:center;justify-content:center}
     .title-modal-bg.show{display:flex}
     .title-modal{position:relative;width:min(900px,100%);max-height:min(92dvh,900px);overflow:auto;background:#10161e;border:1px solid rgba(255,255,255,.14);border-radius:22px;box-shadow:0 28px 100px #000b;scrollbar-width:thin;scrollbar-color:#46515f transparent}
-    .title-modal-hero{position:relative;min-height:230px;background:#080b10 center 28%/cover no-repeat;display:flex;align-items:end;padding:24px;isolation:isolate}
-    .title-modal-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#10161e 0%,rgba(16,22,30,.45) 60%,rgba(0,0,0,.15) 100%);z-index:-1}
+    .title-modal-hero{position:relative;min-height:270px;overflow:hidden;background:#080b10 center 28%/cover no-repeat;display:flex;align-items:end;padding:24px;isolation:isolate}
+    .title-modal-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#10161e 0%,rgba(16,22,30,.58) 58%,rgba(0,0,0,.35) 100%);z-index:1;pointer-events:none}.title-modal-hero .title-modal-heading{position:relative;z-index:2}.title-trailer-bg{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;z-index:0;pointer-events:none}.title-modal-hero.has-trailer{background-image:none!important}
     .title-modal-close{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.62);color:white;border-color:#ffffff35;font-size:1.35rem;z-index:2}
     .title-modal-heading{max-width:720px}.title-modal-heading h2{margin:0 0 8px;border:0;padding:0;color:white;font-size:clamp(1.35rem,4vw,2rem)}
     .title-modal-meta{display:flex;flex-wrap:wrap;gap:7px}.title-modal-body{display:grid;grid-template-columns:170px minmax(0,1fr);gap:22px;padding:22px}
     .title-modal-poster{width:100%;border-radius:12px;object-fit:cover;aspect-ratio:2/3;background:#202833;border:1px solid #ffffff20}
     .title-modal-copy{min-width:0}.title-modal-copy h3{font-size:.95rem;color:#e6edf3;margin:0 0 8px}.title-modal-copy p{color:#c0cad5;line-height:1.65;font-size:.92rem;margin-bottom:16px;white-space:pre-wrap}
     .title-modal-actions{display:flex;flex-wrap:wrap;gap:12px 22px;padding:14px;background:rgba(255,255,255,.045);border:1px solid #ffffff12;border-radius:13px}
-    .title-modal-actions label{display:flex;align-items:center;gap:9px;font-size:.88rem;color:#f0f4f8}.title-modal-actions input{width:19px;height:19px;accent-color:#1ed760}
+    .title-modal-delete{margin:0 22px 20px;padding:10px 14px;border:1px solid rgba(248,81,73,.45);border-radius:10px;background:rgba(248,81,73,.12);color:#ff938d;font-weight:650;cursor:pointer}.title-modal-delete:hover{background:rgba(248,81,73,.22)}.title-modal-actions label{display:flex;align-items:center;gap:9px;font-size:.88rem;color:#f0f4f8}.title-modal-actions input{width:19px;height:19px;accent-color:#1ed760}
     .title-modal-foot{padding:0 22px 22px;color:#93a0ad;font-size:.78rem;line-height:1.5}
     .card .head{cursor:pointer}
     @media(max-width:620px){.title-modal-bg{padding:8px;align-items:flex-start}.title-modal{max-height:calc(100dvh - 16px);border-radius:17px}.title-modal-hero{min-height:190px;padding:17px}.title-modal-body{grid-template-columns:92px minmax(0,1fr);gap:14px;padding:15px}.title-modal-poster{width:92px}.title-modal-copy p{font-size:.84rem}.title-modal-actions{gap:12px;flex-direction:column}.title-modal-foot{padding:0 15px 16px}}
@@ -273,7 +274,7 @@
     <section class="spotify-panel" id="spotify-panel" aria-label="Spotify integrado">
       <div class="spotify-topbar">
         <div class="spotify-brand"><span class="spotify-mark">●</span><div><b>Spotify</b><small>Sua música, sem sair da maratona</small></div></div>
-        <div class="spotify-window-actions"><button id="spotify-minimize" type="button" title="Minimizar">—</button><button id="spotify-close" type="button" title="Fechar">×</button></div>
+        <div class="spotify-window-actions"><button id="spotify-minimize" type="button" title="Minimizar player" aria-label="Minimizar player">⌄</button></div>
       </div>
       <div class="spotify-auth-row">
         <button class="spotify-load" id="spotify-login" type="button">Entrar com Spotify</button>
@@ -344,7 +345,7 @@
       <button class="title-modal-close" type="button" onclick="closeTitleModal()" aria-label="Fechar">×</button>
       <div class="title-modal-hero" id="title-modal-hero"><div class="title-modal-heading"><h2 id="title-modal-name"></h2><div class="title-modal-meta" id="title-modal-meta"></div></div></div>
       <div class="title-modal-body"><img class="title-modal-poster" id="title-modal-poster" alt="Pôster da produção"><div class="title-modal-copy"><h3>Sinopse</h3><p id="title-modal-overview"></p><div class="title-modal-actions" id="title-modal-actions"></div></div></div>
-      <div class="title-modal-foot" id="title-modal-foot"></div>
+      <div class="title-modal-foot" id="title-modal-foot"></div><button class="title-modal-delete" id="title-modal-delete" type="button" hidden>Remover da minha lista</button>
     </article>
   </div>
 
@@ -469,7 +470,6 @@
     function closeSpotifyPanel(){spotifyPanel.classList.remove("open");spotifyLauncher.hidden=false;}
     spotifyLauncher.addEventListener("click",openSpotifyPanel);
     document.getElementById("spotify-minimize").addEventListener("click",closeSpotifyPanel);
-    document.getElementById("spotify-close").addEventListener("click",closeSpotifyPanel);
     document.getElementById("spotify-login").addEventListener("click",spotifyLogin);
     document.getElementById("spotify-logout").addEventListener("click",()=>{sessionStorage.removeItem(spotifyTokenKey);updateSpotifyAuthUI();spotifyResults.innerHTML="";setSpotifyStatus("Desconectado.");});
     document.getElementById("spotify-search-btn").addEventListener("click",spotifySearch);
@@ -824,6 +824,31 @@
     }
 
     function toggleOpen(id) { openTitleModal(id); }
+    async function loadTitleTrailer(item, hero) {
+      hero.querySelectorAll(".title-trailer-bg").forEach(el=>el.remove());
+      hero.classList.remove("has-trailer");
+      if(!item.tmdb || !item.media || !secretTmdbKey) return;
+      try {
+        const data=await tmdbFetch(`${item.media}/${item.tmdb}/videos`,{language:"pt-BR"});
+        const videos=(data.results||[]).filter(v=>v.site==="YouTube" && v.key && ["Trailer","Teaser"].includes(v.type));
+        const pick=videos.find(v=>v.official && v.type==="Trailer")||videos.find(v=>v.type==="Trailer")||videos[0];
+        if(!pick || !document.getElementById("title-modal-bg").classList.contains("show")) return;
+        const frame=document.createElement("iframe");
+        frame.className="title-trailer-bg";
+        frame.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(pick.key)}?autoplay=1&mute=1&controls=0&loop=1&playlist=${encodeURIComponent(pick.key)}&playsinline=1&rel=0&modestbranding=1`;
+        frame.title=`Trailer de ${item.t}`; frame.allow="autoplay; encrypted-media; picture-in-picture"; frame.setAttribute("aria-hidden","true");
+        hero.appendChild(frame); hero.classList.add("has-trailer");
+      } catch(e) { /* mantém a imagem de fundo quando não houver trailer */ }
+    }
+    function removeCustomTitle(id) {
+      const item=customItems.find(x=>x.id===id); if(!item) return;
+      if(!confirm(`Remover “${item.t}” da sua lista? O progresso desse título também será removido.`)) return;
+      customItems=customItems.filter(x=>x.id!==id); delete state[id]; delete posterCache[id];
+      localStorage.setItem("mcuCustomTitlesV1",JSON.stringify(customItems));
+      localStorage.setItem("mcuFullSagaV8",JSON.stringify(state));
+      localStorage.setItem("mcuDoomPostersV2",JSON.stringify(posterCache));
+      closeTitleModal(); render();
+    }
     function openTitleModal(id) {
       const item=[...DB,...customItems].find(x=>x.id===id); if(!item)return;
       const progress=state[id]||{film:false,post:false};
@@ -834,17 +859,18 @@
       [item.universe||(item.saga==="infinito"?"MCU":"Marvel"),item.tp||"Produção",(item.ep||"")].filter(Boolean).forEach(v=>{const b=document.createElement("span");b.className="badge";b.textContent=v;document.getElementById("title-modal-meta").appendChild(b);});
       const poster=posterCache[id]||item.poster||"";
       const img=document.getElementById("title-modal-poster");img.src=poster||"";img.style.visibility=poster?"visible":"hidden";
-      hero.style.backgroundImage=(item.backdrop||poster)?`url("${item.backdrop||poster}")`:"none";
+      hero.querySelectorAll(".title-trailer-bg").forEach(el=>el.remove());hero.classList.remove("has-trailer");hero.style.backgroundImage=(item.backdrop||poster)?`url("${item.backdrop||poster}")`:"none";
+      const deleteBtn=document.getElementById("title-modal-delete");deleteBtn.hidden=!customItems.some(x=>x.id===id);deleteBtn.onclick=()=>removeCustomTitle(id);
       const actions=document.getElementById("title-modal-actions");actions.innerHTML="";
       const addCheck=(field,label,disabled=false)=>{const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!!progress[field];c.disabled=disabled;c.addEventListener("change",()=>{state[id]=state[id]||{film:false,post:false};state[id][field]=c.checked;localStorage.setItem("mcuFullSagaV8",JSON.stringify(state));render();});l.append(c,document.createTextNode(label));actions.appendChild(l);};
       addCheck("film","Já assisti a esta produção");
       if(item.pc && Number.isFinite(item.pc.count)) addCheck("post","Já assisti às cenas pós-créditos",item.pc.count===0);
       else {const note=document.createElement("span");note.style.cssText="color:#9aa7b5;font-size:.82rem";note.textContent="Cenas pós-créditos: informação ainda não disponível para este título.";actions.appendChild(note);}
       document.getElementById("title-modal-foot").textContent=item.cx||"Produção Marvel.";
-      bg.classList.add("show");document.body.style.overflow="hidden";
+      bg.classList.add("show");document.body.style.overflow="hidden";loadTitleTrailer(item,hero);
       if(!poster && item.tmdb){loadTMDBDetails(item).then(detail=>{if(!detail)return;const p=detail.poster_path?`https://image.tmdb.org/t/p/w500${detail.poster_path}`:"";if(p){item.poster=p;posterCache[id]=p;localStorage.setItem("mcuDoomPostersV2",JSON.stringify(posterCache));img.src=p;img.style.visibility="visible";hero.style.backgroundImage=`url("${p}")`;}});}
     }
-    function closeTitleModal(){document.getElementById("title-modal-bg").classList.remove("show");document.body.style.overflow="";}
+    function closeTitleModal(){const bg=document.getElementById("title-modal-bg");bg.classList.remove("show");bg.querySelectorAll(".title-trailer-bg").forEach(el=>el.remove());document.getElementById("title-modal-hero").classList.remove("has-trailer");document.body.style.overflow="";}
     document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTitleModal();});
 
     function resetAll() {
