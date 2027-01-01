@@ -1149,33 +1149,9 @@
       </iframe>
     </div>
   </div>
-
-  <!-- ABA 2: TRILHAS LOCAIS (PASTA SONS + COMPUTADOR) -->
-  <div id="sp-local-conteudo">
-    <select id="sp-local-select" onchange="spTocarTrilhaPasta(this.value)">
-      <option value="">Escolha uma trilha da pasta sons...</option>
-      <option value="sons/tema-vingadores.mp3">Tema dos Vingadores</option>
-      <option value="sons/avengers-assemble.mp3">Avengers Assemble</option>
-      <option value="sons/tema-homem-de-ferro.mp3">Tema do Homem de Ferro</option>
-      <option value="sons/trilha-epica.mp3">Trilha épica / Ultimato</option>
-      <option value="sons/trilha-dramatica.mp3">Trilha dramática</option>
-      <option value="sons/trilha-acao.mp3">Trilha de ação</option>
-      <option value="sons/som-ambiente.mp3">Som ambiente</option>
-    </select>
-
-    <label class="sp-local-upload">
-      ＋ Adicionar áudio do computador
-      <input type="file" accept="audio/*" style="display:none;" onchange="spCarregarAudioComputador(this)">
-    </label>
-
-    <div id="sp-local-nome-faixa" style="font-size:11px; color:#aaa; text-align:center;">Nenhuma faixa local selecionada</div>
-
-    <audio id="sp-audio-local" controls style="width:100%; height:38px; margin-top:auto;"></audio>
-  </div>
-</div>
-
 <script>
   <script>
+ <script>
   const SP_CLIENT_ID = 'b77b9d66cc66461e80032234fa8181f9';
   const SP_HOST_SITE = 'danielzmcute' + '.github.io/maratona-mcu';
   const SP_HOST_SP = 'spotify' + '.com';
@@ -1403,7 +1379,6 @@
   });
 
   window.addEventListener('DOMContentLoaded', function() {
-    // Esconde a caixa antiga "Central de trilhas" do topo da página para não duplicar
     document.querySelectorAll('section, div').forEach(function(el) {
       if (el.id !== 'sp-widget-api' && el.textContent.includes('Central de trilhas e sons dos Vingadores') && el.textContent.length < 700) {
         el.style.display = 'none';
@@ -1420,3 +1395,4 @@
 </script>
 </body>
 </html>
+
