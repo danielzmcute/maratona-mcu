@@ -908,10 +908,7 @@
     border-bottom: 1px solid #282832;
   }
 
-  .sp-abas {
-    display: flex;
-    gap: 4px;
-  }
+  .sp-abas { display: flex; gap: 4px; }
 
   .sp-aba-btn {
     background: #22222a;
@@ -924,15 +921,9 @@
     cursor: pointer;
   }
 
-  .sp-aba-btn.ativa {
-    background: #1DB954;
-    color: #000;
-  }
+  .sp-aba-btn.ativa { background: #1DB954; color: #000; }
 
-  .sp-api-actions {
-    display: flex;
-    gap: 5px;
-  }
+  .sp-api-actions { display: flex; gap: 5px; }
 
   .sp-api-btn-small {
     background: #282828;
@@ -1063,7 +1054,6 @@
     border-radius: 8px;
   }
 
-  /* Estilos da aba Arquivos Locais */
   #sp-local-conteudo {
     padding: 12px;
     gap: 10px;
@@ -1094,7 +1084,6 @@
 
   .sp-local-upload:hover { background: #323242; border-color: #1DB954; }
 
-  /* Minimizado */
   #sp-widget-api.minimizado {
     height: 38px !important;
     min-height: 38px !important;
@@ -1116,19 +1105,17 @@
       <button class="sp-aba-btn" id="tab-local" onclick="spTrocarAba('local')">📂 Trilhas Locais</button>
     </div>
     <div class="sp-api-actions">
-      <button class="sp-api-btn-small" onclick="spCarregarPlaylists()" id="sp-btn-playlists" style="display:none;" title="Minhas Playlists">Pastas</button>
-      <button class="sp-api-btn-small" onclick="spSair()" id="sp-btn-sair" style="display:none;" title="Desconectar">Sair</button>
-      <button class="sp-api-btn-small" onclick="spMinimizar()" id="sp-btn-min" title="Minimizar">—</button>
+      <button class="sp-api-btn-small" onclick="spCarregarPlaylists()" id="sp-btn-playlists" style="display:none;">Pastas</button>
+      <button class="sp-api-btn-small" onclick="spSair()" id="sp-btn-sair" style="display:none;">Sair</button>
+      <button class="sp-api-btn-small" onclick="spMinimizar()" id="sp-btn-min">—</button>
     </div>
   </div>
 
-  <!-- ABA 1: LOGIN SPOTIFY -->
   <div id="sp-api-login-box">
     <p style="margin:0;">Conecte sua conta para abrir suas playlists e escolher músicas.</p>
     <button class="sp-btn-verde" onclick="spIniciarLogin()">Entrar com Spotify</button>
   </div>
 
-  <!-- ABA 1: CONTEÚDO SPOTIFY LOGADO -->
   <div id="sp-api-conteudo">
     <div id="sp-api-busca-bar">
       <input type="text" id="sp-api-input" placeholder="Buscar música ou playlist...">
@@ -1143,14 +1130,34 @@
     <div id="sp-api-lista"></div>
 
     <div id="sp-api-player-box">
-      <iframe id="sp-api-iframe"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy">
-      </iframe>
+      <iframe id="sp-api-iframe" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </div>
   </div>
+
+  <div id="sp-local-conteudo">
+    <select id="sp-local-select" onchange="spTocarTrilhaPasta(this.value)">
+      <option value="">Escolha uma trilha da pasta sons...</option>
+      <option value="sons/tema-vingadores.mp3">Tema dos Vingadores</option>
+      <option value="sons/avengers-assemble.mp3">Avengers Assemble</option>
+      <option value="sons/tema-homem-de-ferro.mp3">Tema do Homem de Ferro</option>
+      <option value="sons/trilha-epica.mp3">Trilha épica / Ultimato</option>
+      <option value="sons/trilha-dramatica.mp3">Trilha dramática</option>
+      <option value="sons/trilha-acao.mp3">Trilha de ação</option>
+      <option value="sons/som-ambiente.mp3">Som ambiente</option>
+    </select>
+
+    <label class="sp-local-upload">
+      ＋ Adicionar áudio do computador
+      <input type="file" accept="audio/*" style="display:none;" onchange="spCarregarAudioComputador(this)">
+    </label>
+
+    <div id="sp-local-nome-faixa" style="font-size:11px; color:#aaa; text-align:center;">Nenhuma faixa local selecionada</div>
+
+    <audio id="sp-audio-local" controls style="width:100%; height:38px; margin-top:auto;"></audio>
+  </div>
+</div>
+
 <script>
- <script>
   const SP_CLIENT_ID = 'b77b9d66cc66461e80032234fa8181f9';
   const SP_HOST_SITE = 'danielzmcute' + '.github.io/maratona-mcu';
   const SP_HOST_SP = 'spotify' + '.com';
@@ -1164,7 +1171,6 @@
   function spTrocarAba(aba) {
     document.getElementById('tab-spotify').classList.toggle('ativa', aba === 'spotify');
     document.getElementById('tab-local').classList.toggle('ativa', aba === 'local');
-
     const logado = !!localStorage.getItem('sp_access_token');
     document.getElementById('sp-api-login-box').style.display = (aba === 'spotify' && !logado) ? 'flex' : 'none';
     document.getElementById('sp-api-conteudo').style.display = (aba === 'spotify' && logado) ? 'flex' : 'none';
@@ -1197,10 +1203,8 @@
   async function spGerarChallenge(verifier) {
     const data = new TextEncoder().encode(verifier);
     const digest = await crypto.subtle.digest('SHA-256', data);
-    return btoa(String.fromCharCode(...new Uint8Array(digest)))
-      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
-
   async function spIniciarLogin() {
     const verifier = spGerarString(64);
     const challenge = await spGerarChallenge(verifier);
@@ -1246,11 +1250,9 @@
     spTrocarAba('spotify');
 
     const ultimo = localStorage.getItem('meuSpotifyEmbed');
-    if (ultimo && ultimo.startsWith(SP_EMBED_BASE)) {
-      document.getElementById('sp-api-iframe').src = ultimo;
-    } else {
-      document.getElementById('sp-api-iframe').src = SP_EMBED_BASE + '/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0';
-    }
+    document.getElementById('sp-api-iframe').src = (ultimo && ultimo.startsWith(SP_EMBED_BASE))
+      ? ultimo
+      : SP_EMBED_BASE + '/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0';
 
     spCarregarPlaylists();
   }
@@ -1260,10 +1262,7 @@
     const res = await fetch(SP_API_BASE + endpoint, {
       headers: { Authorization: 'Bearer ' + token }
     });
-    if (res.status === 401) {
-      spSair();
-      return null;
-    }
+    if (res.status === 401) { spSair(); return null; }
     return res.json();
   }
 
@@ -1284,10 +1283,8 @@
   }
 
   async function spAbrirMusicasDaPlaylist(playlistId, nomePlaylist) {
-    const nav = document.getElementById('sp-nav-bar');
-    nav.style.display = 'flex';
+    document.getElementById('sp-nav-bar').style.display = 'flex';
     document.getElementById('sp-pasta-atual').textContent = '📁 ' + nomePlaylist;
-
     const lista = document.getElementById('sp-api-lista');
     lista.innerHTML = '<div style="padding:10px; color:#888; font-size:12px;">Abrindo músicas...</div>';
 
@@ -1298,11 +1295,7 @@
       .filter(function(item) { return item.track && item.track.id; })
       .map(function(item) {
         const artista = (item.track.artists && item.track.artists[0]) ? item.track.artists[0].name : '';
-        return {
-          titulo: '🎵 ' + item.track.name + (artista ? ' — ' + artista : ''),
-          tipo: 'track',
-          id: item.track.id
-        };
+        return { titulo: '🎵 ' + item.track.name + (artista ? ' — ' + artista : ''), tipo: 'track', id: item.track.id };
       });
 
     spRenderizarFaixas(faixas);
@@ -1313,7 +1306,6 @@
     if (!q) return;
     document.getElementById('sp-nav-bar').style.display = 'flex';
     document.getElementById('sp-pasta-atual').textContent = '🔍 Busca: ' + q;
-
     const lista = document.getElementById('sp-api-lista');
     lista.innerHTML = '<div style="padding:10px; color:#888; font-size:12px;">Buscando...</div>';
 
@@ -1394,4 +1386,5 @@
 </script>
 </body>
 </html>
+
 
