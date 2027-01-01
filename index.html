@@ -829,16 +829,25 @@
       hero.classList.remove("has-trailer");
       if(!item.tmdb || !item.media || !secretTmdbKey) return;
       try {
-        const data=await tmdbFetch(`${item.media}/${item.tmdb}/videos`,{language:"pt-BR"});
-        const videos=(data.results||[]).filter(v=>v.site==="YouTube" && v.key && ["Trailer","Teaser"].includes(v.type));
-        const pick=videos.find(v=>v.official && v.type==="Trailer")||videos.find(v=>v.type==="Trailer")||videos[0];
+        // O TMDB frequentemente não devolve vídeos em pt-BR, mesmo quando
+        // os detalhes do filme estão traduzidos. Tenta idiomas alternativos.
+        let videos=[];
+        for (const language of ["pt-BR", "en-US", ""]) {
+          const params = language ? {language} : {};
+          const data = await tmdbFetch(`${item.media}/${item.tmdb}/videos`, params);
+          videos = (data.results || []).filter(v => v.site === "YouTube" && v.key);
+          if (videos.length) break;
+        }
+        const trailers = videos.filter(v => v.type === "Trailer");
+        const teasers = videos.filter(v => v.type === "Teaser");
+        const pick = trailers.find(v => v.official) || trailers[0] || teasers.find(v => v.official) || teasers[0] || videos.find(v => v.type === "Clip");
         if(!pick || !document.getElementById("title-modal-bg").classList.contains("show")) return;
         const frame=document.createElement("iframe");
         frame.className="title-trailer-bg";
         frame.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(pick.key)}?autoplay=1&mute=1&controls=0&loop=1&playlist=${encodeURIComponent(pick.key)}&playsinline=1&rel=0&modestbranding=1`;
         frame.title=`Trailer de ${item.t}`; frame.allow="autoplay; encrypted-media; picture-in-picture"; frame.setAttribute("aria-hidden","true");
         hero.appendChild(frame); hero.classList.add("has-trailer");
-      } catch(e) { /* mantém a imagem de fundo quando não houver trailer */ }
+      } catch(e) { /* mantém a imagem de fundo quando não houver trailer disponível */ }
     }
     function removeCustomTitle(id) {
       const item=customItems.find(x=>x.id===id); if(!item) return;
