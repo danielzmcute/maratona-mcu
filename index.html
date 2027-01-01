@@ -237,7 +237,7 @@
     .title-modal-bg.show{display:flex}
     .title-modal{position:relative;width:min(900px,100%);height:min(92dvh,900px);max-height:92dvh;overflow:hidden;display:flex;flex-direction:column;background:#10161e;border:1px solid rgba(255,255,255,.14);border-radius:22px;box-shadow:0 28px 100px #000b}
     .title-modal-hero{position:relative;flex:0 0 clamp(180px,30vh,270px);min-height:0;overflow:hidden;background:#080b10 center 28%/cover no-repeat;display:flex;align-items:end;padding:24px;isolation:isolate;container-type:inline-size}
-    .title-modal-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,12,18,.66) 0%,rgba(8,12,18,.20) 48%,rgba(0,0,0,.04) 100%);z-index:1;pointer-events:none}.title-modal-hero .title-modal-heading{position:relative;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.9)}.title-trailer-bg{position:absolute;left:0;top:50%;width:100%;height:56.25cqw;transform:translateY(-50%);border:0;z-index:0;pointer-events:none}.title-modal-hero.has-trailer{background-image:none!important}.trailer-play-mobile{display:none;position:absolute;z-index:4;left:50%;top:42%;transform:translate(-50%,-50%);border:1px solid #ffffff80;border-radius:999px;padding:12px 18px;background:rgba(0,0,0,.78);color:#fff;font-weight:700;box-shadow:0 5px 24px #0009;white-space:nowrap}.title-trailer-bg.trailer-interactive{pointer-events:auto}
+    .title-modal-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,12,18,.66) 0%,rgba(8,12,18,.20) 48%,rgba(0,0,0,.04) 100%);z-index:1;pointer-events:none}.title-modal-hero .title-modal-heading{position:relative;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.9)}.title-trailer-bg{position:absolute;left:0;top:50%;width:100%;height:56.25cqw;transform:translateY(-50%);border:0;z-index:0;pointer-events:none}.title-modal-hero.has-trailer{background-image:none!important}.trailer-play-mobile{display:flex;position:absolute;z-index:5;left:50%;top:48%;transform:translate(-50%,-50%);align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;width:max-content;max-width:calc(100% - 24px);border:1px solid #ffffff80;border-radius:14px;padding:12px 14px;background:rgba(0,0,0,.88);color:#fff;font-weight:700;box-shadow:0 5px 24px #0009;white-space:normal;text-align:center}.trailer-play-mobile button,.trailer-play-mobile a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 13px;border:1px solid #ffffff55;border-radius:10px;background:#171d27;color:#fff;font:inherit;text-decoration:none;cursor:pointer}.trailer-play-mobile .trailer-open-youtube{background:#c4302b;border-color:#c4302b}.title-trailer-bg.trailer-interactive{pointer-events:auto}
     .title-modal-close{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.62);color:white;border-color:#ffffff35;font-size:1.35rem;z-index:2}
     .title-modal-nav{position:absolute;right:64px;top:14px;z-index:3;display:flex;gap:8px}.title-modal-nav button{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.68);border:1px solid #ffffff55;color:#fff;font-size:2rem;line-height:1;cursor:pointer}.title-modal-nav button:hover{background:rgba(255,255,255,.2)}
     .studio-select-row{align-items:center;gap:12px}.studio-filter{min-width:min(360px,100%);max-width:100%;padding:11px 14px;border-radius:11px;border:1px solid #ffffff2b;background:#17212c;color:#f3f6fa;font:inherit}.studio-filter option{background:#17212c;color:#fff}
@@ -251,7 +251,7 @@
     .title-modal-delete{margin:8px 0 0;padding:10px 14px;border:1px solid rgba(248,81,73,.45);border-radius:10px;background:rgba(248,81,73,.12);color:#ff938d;font-weight:650;cursor:pointer}.title-modal-delete:hover{background:rgba(248,81,73,.22)}.title-modal-actions label{display:flex;align-items:center;gap:9px;font-size:.88rem;color:#f0f4f8}.title-modal-actions input{width:19px;height:19px;accent-color:#1ed760}
     .title-modal-foot{flex:0 0 auto;padding:0 22px 14px;color:#93a0ad;font-size:.76rem;line-height:1.4}
     .card .head{cursor:pointer}
-    @media(max-width:620px){.title-modal-bg{padding:8px;align-items:center}.title-modal{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);border-radius:17px}.title-modal-hero{flex-basis:clamp(145px,24vh,190px);padding:17px}.title-modal-body{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px;flex:1}.title-modal-poster{width:76px}.title-modal-copy p{font-size:.78rem;line-height:1.4;-webkit-line-clamp:6}.title-modal-actions{gap:9px;flex-direction:column;padding:10px}.title-modal-foot{padding:0 12px 10px;font-size:.7rem}.title-modal-nav{right:58px;top:10px;gap:5px}.title-modal-nav button{width:36px;height:36px}.title-modal-close{right:10px;top:10px;width:36px;height:36px}.title-modal-delete{padding:8px 10px;font-size:.8rem}.title-trailer-bg{left:0;top:0;width:100%;height:100%;transform:none;pointer-events:none}.title-trailer-bg.trailer-interactive{pointer-events:auto}.trailer-play-mobile{display:block}}
+    @media(max-width:620px){.title-modal-bg{padding:8px;align-items:center}.title-modal{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);border-radius:17px}.title-modal-hero{flex-basis:clamp(145px,24vh,190px);padding:17px}.title-modal-body{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px;flex:1}.title-modal-poster{width:76px}.title-modal-copy p{font-size:.78rem;line-height:1.4;-webkit-line-clamp:6}.title-modal-actions{gap:9px;flex-direction:column;padding:10px}.title-modal-foot{padding:0 12px 10px;font-size:.7rem}.title-modal-nav{right:58px;top:10px;gap:5px}.title-modal-nav button{width:36px;height:36px}.title-modal-close{right:10px;top:10px;width:36px;height:36px}.title-modal-delete{padding:8px 10px;font-size:.8rem}.title-trailer-bg{left:0;top:0;width:100%;height:100%;transform:none;pointer-events:none}.title-trailer-bg.trailer-interactive{pointer-events:auto}.trailer-play-mobile{display:flex}}
   </style>
 </head>
 <body>
@@ -885,17 +885,30 @@
         frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
         frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";
         if (isMobile) {
-          // Celulares bloqueiam autoplay sem interação. Mostra um botão e só
-          // cria o player depois do toque do usuário.
+          // No celular, tenta reproduzir dentro da ficha após um toque. Alguns
+          // navegadores incorporados bloqueiam o iframe do YouTube; por isso
+          // também oferecemos a abertura direta no YouTube como alternativa.
+          const actions=document.createElement("div");
+          actions.className="trailer-play-mobile";
           const play=document.createElement("button");
-          play.type="button"; play.className="trailer-play-mobile";
-          play.textContent="▶ Reproduzir trailer";
+          play.type="button";
+          play.textContent="▶ Reproduzir aqui";
           play.addEventListener("click",()=>{
             frame.classList.add("trailer-interactive");
-            frame.src=`https://www.youtube.com/embed/${encodeURIComponent(pick.key)}?autoplay=1&mute=0&playsinline=1&controls=1&rel=0&modestbranding=1`;
-            play.remove();
-          },{once:true});
-          hero.appendChild(frame); hero.appendChild(play); hero.classList.add("has-trailer");
+            frame.setAttribute("allow","autoplay; encrypted-media; picture-in-picture; fullscreen; web-share");
+            frame.src=`https://www.youtube.com/embed/${encodeURIComponent(pick.key)}?autoplay=1&mute=0&playsinline=1&controls=1&rel=0&enablejsapi=1`;
+            actions.querySelector("span").textContent="Se não carregar, abra pelo YouTube.";
+            play.textContent="▶ Tentar novamente";
+          });
+          const open=document.createElement("a");
+          open.className="trailer-open-youtube";
+          open.href=`https://www.youtube.com/watch?v=${encodeURIComponent(pick.key)}`;
+          open.target="_blank"; open.rel="noopener noreferrer";
+          open.textContent="Abrir no YouTube ↗";
+          const note=document.createElement("span");
+          note.textContent="Escolha como assistir ao trailer";
+          actions.append(play,open,note);
+          hero.appendChild(frame); hero.appendChild(actions); hero.classList.add("has-trailer");
         } else {
           frame.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(pick.key)}?autoplay=1&mute=1&controls=0&loop=1&playlist=${encodeURIComponent(pick.key)}&playsinline=1&rel=0&modestbranding=1`;
           frame.setAttribute("aria-hidden","true");
