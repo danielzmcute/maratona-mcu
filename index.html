@@ -178,7 +178,7 @@
     .spotify-panel.open{display:block;animation:spotifyIn .22s ease-out}@keyframes spotifyIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
     .spotify-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
     .spotify-brand{display:flex;align-items:center;gap:10px;min-width:0}.spotify-brand b,.spotify-brand small{display:block}.spotify-brand b{font-size:1.05rem;letter-spacing:.01em}.spotify-brand small{color:#b5bdb7;font-size:.72rem;margin-top:2px}
-    .spotify-window-actions{display:flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;margin:0;padding:0}.spotify-window-actions button{display:flex!important;align-items:center;justify-content:center;width:40px!important;min-width:40px;height:40px!important;min-height:40px;margin:0!important;padding:0!important;box-sizing:border-box;flex:0 0 40px;border:1px solid #ffffff22;border-radius:10px;background:rgba(255,255,255,.10);color:#fff;font-family:Arial,sans-serif;font-size:22px;line-height:1!important;text-align:center;vertical-align:middle;transform:none!important;cursor:pointer;appearance:none;-webkit-appearance:none}.spotify-window-actions button:hover{background:rgba(255,255,255,.19)}
+    .spotify-window-actions{display:flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;margin:0;padding:0}.spotify-window-actions button{display:grid!important;place-items:center!important;align-items:center;justify-content:center;width:40px!important;min-width:40px;height:40px!important;min-height:40px;margin:0!important;padding:0!important;box-sizing:border-box;flex:0 0 40px;border:1px solid #ffffff22;border-radius:10px;background:rgba(255,255,255,.10);color:#fff;font-family:Arial,sans-serif;font-size:22px;line-height:1!important;text-align:center;vertical-align:middle;transform:none!important;cursor:pointer;appearance:none;-webkit-appearance:none}.spotify-window-actions button:hover{background:rgba(255,255,255,.19)}
     .spotify-auth-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:13px 0}.spotify-status{font-size:.76rem;color:#c0c8c2;flex:1;min-width:150px;line-height:1.4}
     .spotify-load{background:#1ed760!important;color:#07130b!important;border-color:#1ed760!important;font-weight:750!important}
     .spotify-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin:13px 0}.spotify-search-row input{grid-column:1/-1;width:100%;background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 13px;font-size:.9rem;outline:none}.spotify-search-row input:focus{border-color:#1ed760;box-shadow:0 0 0 3px #1ed76022}.spotify-search-row button{padding:9px 13px;border-radius:999px}
@@ -239,6 +239,10 @@
     .title-modal-hero{position:relative;flex:0 0 clamp(180px,30vh,270px);min-height:0;overflow:hidden;background:#080b10 center 28%/cover no-repeat;display:flex;align-items:end;padding:24px;isolation:isolate;container-type:inline-size}
     .title-modal-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,12,18,.66) 0%,rgba(8,12,18,.20) 48%,rgba(0,0,0,.04) 100%);z-index:1;pointer-events:none}.title-modal-hero .title-modal-heading{position:relative;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.9)}.title-trailer-bg{position:absolute;left:0;top:50%;width:100%;height:56.25cqw;transform:translateY(-50%);border:0;z-index:0;pointer-events:none}.title-modal-hero.has-trailer{background-image:none!important}
     .title-modal-close{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.62);color:white;border-color:#ffffff35;font-size:1.35rem;z-index:2}
+    .title-modal-nav{position:absolute;right:64px;top:14px;z-index:3;display:flex;gap:8px}.title-modal-nav button{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.68);border:1px solid #ffffff55;color:#fff;font-size:2rem;line-height:1;cursor:pointer}.title-modal-nav button:hover{background:rgba(255,255,255,.2)}
+    .studio-select-row{align-items:center;gap:12px}.studio-filter{min-width:min(360px,100%);max-width:100%;padding:11px 14px;border-radius:11px;border:1px solid #ffffff2b;background:#17212c;color:#f3f6fa;font:inherit}.studio-filter option{background:#17212c;color:#fff}
+    .studio-empty{padding:26px 18px;text-align:center;color:var(--muted);border:1px dashed #ffffff35;border-radius:14px;background:rgba(255,255,255,.035)}.studio-empty strong{display:block;color:#f1f5f9;margin-bottom:7px}
+
     .title-modal-heading{max-width:720px}.title-modal-heading h2{margin:0 0 8px;border:0;padding:0;color:white;font-size:clamp(1.35rem,4vw,2rem)}
     .title-modal-meta{display:flex;flex-wrap:wrap;gap:7px}.title-modal-body{display:grid;grid-template-columns:170px minmax(0,1fr);gap:22px;padding:18px 22px;min-height:0;flex:1;overflow:hidden}
     .title-modal-poster{width:100%;border-radius:12px;object-fit:cover;aspect-ratio:2/3;background:#202833;border:1px solid #ffffff20}
@@ -247,7 +251,7 @@
     .title-modal-delete{margin:8px 0 0;padding:10px 14px;border:1px solid rgba(248,81,73,.45);border-radius:10px;background:rgba(248,81,73,.12);color:#ff938d;font-weight:650;cursor:pointer}.title-modal-delete:hover{background:rgba(248,81,73,.22)}.title-modal-actions label{display:flex;align-items:center;gap:9px;font-size:.88rem;color:#f0f4f8}.title-modal-actions input{width:19px;height:19px;accent-color:#1ed760}
     .title-modal-foot{flex:0 0 auto;padding:0 22px 14px;color:#93a0ad;font-size:.76rem;line-height:1.4}
     .card .head{cursor:pointer}
-    @media(max-width:620px){.title-modal-bg{padding:8px;align-items:center}.title-modal{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);border-radius:17px}.title-modal-hero{flex-basis:clamp(145px,24vh,190px);padding:17px}.title-modal-body{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px;flex:1}.title-modal-poster{width:76px}.title-modal-copy p{font-size:.78rem;line-height:1.4;-webkit-line-clamp:6}.title-modal-actions{gap:9px;flex-direction:column;padding:10px}.title-modal-foot{padding:0 12px 10px;font-size:.7rem}.title-modal-delete{padding:8px 10px;font-size:.8rem}}
+    @media(max-width:620px){.title-modal-bg{padding:8px;align-items:center}.title-modal{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);border-radius:17px}.title-modal-hero{flex-basis:clamp(145px,24vh,190px);padding:17px}.title-modal-body{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px;flex:1}.title-modal-poster{width:76px}.title-modal-copy p{font-size:.78rem;line-height:1.4;-webkit-line-clamp:6}.title-modal-actions{gap:9px;flex-direction:column;padding:10px}.title-modal-foot{padding:0 12px 10px;font-size:.7rem}.title-modal-nav{right:58px;top:10px;gap:5px}.title-modal-nav button{width:36px;height:36px}.title-modal-close{right:10px;top:10px;width:36px;height:36px}.title-modal-delete{padding:8px 10px;font-size:.8rem}}
   </style>
 </head>
 <body>
@@ -274,7 +278,7 @@
     <section class="spotify-panel" id="spotify-panel" aria-label="Spotify integrado">
       <div class="spotify-topbar">
         <div class="spotify-brand"><span class="spotify-mark">●</span><div><b>Spotify</b><small>Sua música, sem sair da maratona</small></div></div>
-        <div class="spotify-window-actions"><button id="spotify-minimize" type="button" title="Minimizar player" aria-label="Minimizar player">x</button></div>
+        <div class="spotify-window-actions"><button id="spotify-minimize" type="button" title="Minimizar player" aria-label="Minimizar player">×</button></div>
       </div>
       <div class="spotify-auth-row">
         <button class="spotify-load" id="spotify-login" type="button">Entrar com Spotify</button>
@@ -300,17 +304,23 @@
     </div>
 
     <div class="box">
-      <div class="ctrl-row"><span class="lbl">Pesquisar / adicionar produção Marvel</span><span class="badge">Catálogo</span></div>
+      <div class="ctrl-row"><span class="lbl">Pesquisar / adicionar filmes e séries</span><span class="badge">Catálogo</span></div>
       <div class="search-box">
         <input id="search-input" type="search" placeholder="Ex.: X-Men, Loki, Homem-Aranha..." oninput="searchCatalog()">
         <button class="active" onclick="searchCatalog(true)">Pesquisar catálogo online</button>
         <button onclick="openIO('api')" title="Configurar acesso ao catálogo TMDB">Conectar catálogo</button>
       </div>
       <div id="search-results" class="search-results"></div>
-      <p class="pc-info">A busca consulta filmes e séries no TMDB. A organização por universo é identificada automaticamente; produções fora do MCU ficam em listas independentes.</p>
+      <p class="pc-info">A busca consulta o catálogo TMDB. O sistema separa automaticamente MCU, universos Marvel e outros estúdios conforme os dados de produção disponíveis.</p>
     </div>
 
     <div class="box controls-box">
+      <div class="ctrl-row studio-select-row">
+        <label class="lbl" for="studio-filter">Ver produções por estúdio / universo:</label>
+        <select id="studio-filter" class="studio-filter" aria-label="Selecionar estúdio ou universo">
+          <option value="">Selecione um estúdio ou universo para começar</option>
+        </select>
+      </div>
       <div class="ctrl-row">
         <span class="lbl">Saga / Fase:</span>
         <div class="btns">
@@ -343,7 +353,7 @@
   <div class="title-modal-bg" id="title-modal-bg" onclick="if(event.target===this)closeTitleModal()" role="dialog" aria-modal="true" aria-label="Detalhes da produção">
     <article class="title-modal">
       <button class="title-modal-close" type="button" onclick="closeTitleModal()" aria-label="Fechar">×</button>
-      <div class="title-modal-hero" id="title-modal-hero"><div class="title-modal-heading"><h2 id="title-modal-name"></h2><div class="title-modal-meta" id="title-modal-meta"></div></div></div>
+      <div class="title-modal-hero" id="title-modal-hero"><div class="title-modal-heading"><h2 id="title-modal-name"></h2><div class="title-modal-meta" id="title-modal-meta"></div></div><div class="title-modal-nav"><button type="button" onclick="navigateTitle(-1)" aria-label="Filme anterior" title="Anterior (←)">‹</button><button type="button" onclick="navigateTitle(1)" aria-label="Próximo filme" title="Próximo (→)">›</button></div></div>
       <div class="title-modal-body"><img class="title-modal-poster" id="title-modal-poster" alt="Pôster da produção"><div class="title-modal-copy"><h3>Sinopse</h3><p id="title-modal-overview"></p><div class="title-modal-actions" id="title-modal-actions"></div></div></div>
       <div class="title-modal-foot" id="title-modal-foot"></div>
     </article>
@@ -542,6 +552,9 @@
     let sagaFilter = "todas";
     let sortBy = "lanc";
     let filterBy = "todos";
+    let selectedStudio = "";
+    let modalQueue = [];
+    let modalIndex = -1;
     let openSet = {};
 
     function setSaga(val, el) {
@@ -640,14 +653,36 @@
       }
     }
 
+    function studioOf(item) {
+      if (item.universe) return item.universe;
+      const title = (item.t || "").toLowerCase();
+      if (/^xmen|x-men|wolverine|logan|deadpool/.test(item.id || "") || /x-men|x men|wolverine|logan|deadpool/.test(title)) return "X-Men / Fox";
+      if (/quarteto fantástico|fantastic four/.test(title)) return "Quarteto Fantástico";
+      if (/venom|morbius|kraven|homem-aranha.*(2002|2004|2007|2012|2014)|spider-man.*(2002|2004|2007|2012|2014)/.test(title)) return "Sony · Homem-Aranha";
+      if (item.saga === "infinito" || item.saga === "doomsday") return "MCU";
+      return "Outros universos Marvel";
+    }
+    function refreshStudioOptions() {
+      const select = document.getElementById("studio-filter");
+      if (!select) return;
+      const names = [...new Set(["MCU","Sony · Homem-Aranha","X-Men / Fox","Quarteto Fantástico","Outros universos Marvel",...([...DB, ...customItems].map(studioOf))])].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+      select.innerHTML = '<option value="">Selecione um estúdio ou universo para começar</option>';
+      names.forEach(name => { const option=document.createElement("option"); option.value=name; option.textContent=name; select.appendChild(option); });
+      select.value = selectedStudio;
+    }
+    function visibleModalItems() {
+      return [...DB, ...customItems].filter(x => studioOf(x) === selectedStudio && (sagaFilter === "todas" || x.saga === sagaFilter)).filter(x => {
+        const done=!!(state[x.id] && state[x.id].film);
+        return filterBy === "pend" ? !done : filterBy === "done" ? done : true;
+      }).sort((a,b)=> sortBy === "lanc" ? ((a.releaseSort || Number((String(a.t).match(/\b(19|20)\d{2}\b/)||["","","9999"])[0])*10000) - (b.releaseSort || Number((String(b.t).match(/\b(19|20)\d{2}\b/)||["","","9999"])[0])*10000)) : (a.c||99999)-(b.c||99999));
+    }
     function render() {
       const app = document.getElementById("app");
       app.innerHTML = "";
 
+      refreshStudioOptions();
       const allItems = [...DB, ...customItems];
-      const sagaItems = allItems.filter(x => sagaFilter === "todas" ? true : x.saga === sagaFilter);
-      const mcuItems = sagaItems.filter(x => (x.universe || "MCU").toLowerCase() === "mcu" || x.saga === "infinito" || x.saga === "doomsday");
-      const otherItems = sagaItems.filter(x => !mcuItems.includes(x));
+      const sagaItems = selectedStudio ? allItems.filter(x => studioOf(x) === selectedStudio && (sagaFilter === "todas" || x.saga === sagaFilter)) : [];
       const total = sagaItems.length;
       const doneCount = sagaItems.filter(x => !!(state[x.id] && state[x.id].film)).length;
       const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
@@ -657,7 +692,7 @@
         infinito: "Progresso: Saga do Infinito (Até Ultimato)",
         doomsday: "Progresso: Rumo a Doomsday (Fases 4-6)"
       };
-      document.getElementById("prog-label").textContent = labelMap[sagaFilter];
+      document.getElementById("prog-label").textContent = selectedStudio ? `${selectedStudio} · ${labelMap[sagaFilter]}` : "Selecione um estúdio / universo";
       document.getElementById("p-txt").textContent = `${pct}% (${doneCount}/${total})`;
       document.getElementById("p-fill").style.width = `${pct}%`;
 
@@ -676,8 +711,8 @@
         if (filterBy === "done") return isDone;
         return true;
       });
-      const filtered = applyStatus(mcuItems);
-      const filteredOther = applyStatus(otherItems);
+      const filtered = selectedStudio ? applyStatus(sagaItems) : [];
+      const filteredOther = [];
 
       function appendSections(items, target, isOther=false) {
         if (!items.length) return;
@@ -705,8 +740,10 @@
           const ul=document.createElement("ul"); items.forEach((x,i)=>ul.appendChild(buildCard(x,true,i+1))); target.appendChild(ul);
         }
       }
-      if (!filtered.length && !filteredOther.length) {
-        app.innerHTML = `<div class="box" style="text-align:center;color:var(--muted)">Nenhum título encontrado neste filtro.</div>`;
+      if (!selectedStudio) {
+        app.innerHTML = `<div class="studio-empty"><strong>Escolha por onde deseja começar.</strong>Selecione MCU, Sony, X-Men / Fox ou outro universo acima. Os títulos só aparecem depois que você escolher o estúdio, mantendo a página inicial limpa.</div>`;
+      } else if (!filtered.length && !filteredOther.length) {
+        app.innerHTML = `<div class="box" style="text-align:center;color:var(--muted)">Nenhum título encontrado neste estúdio com o filtro selecionado.</div>`;
       } else {
         appendSections(filtered, app, false);
         appendSections(filteredOther, app, true);
@@ -725,7 +762,7 @@
 
       const head = document.createElement("div");
       head.className = "head";
-      head.onclick = () => openTitleModal(x.id);
+      head.onclick = () => openTitleModal(x.id, visibleModalItems());
 
       const left = document.createElement("div");
       left.className = "left";
@@ -858,8 +895,12 @@
       localStorage.setItem("mcuDoomPostersV2",JSON.stringify(posterCache));
       closeTitleModal(); render();
     }
-    function openTitleModal(id) {
+    function openTitleModal(id, queue=null) {
       const item=[...DB,...customItems].find(x=>x.id===id); if(!item)return;
+      modalQueue = (queue && queue.length ? queue : visibleModalItems());
+      if (!modalQueue.some(x=>x.id===id)) modalQueue = [item];
+      modalIndex = modalQueue.findIndex(x=>x.id===id);
+      updateModalNav();
       const progress=state[id]||{film:false,post:false};
       const bg=document.getElementById("title-modal-bg"),hero=document.getElementById("title-modal-hero");
       document.getElementById("title-modal-name").textContent=item.t;
@@ -879,8 +920,10 @@
       bg.classList.add("show");document.body.style.overflow="hidden";loadTitleTrailer(item,hero);
       if(!poster && item.tmdb){loadTMDBDetails(item).then(detail=>{if(!detail)return;const p=detail.poster_path?`https://image.tmdb.org/t/p/w500${detail.poster_path}`:"";if(p){item.poster=p;posterCache[id]=p;localStorage.setItem("mcuDoomPostersV2",JSON.stringify(posterCache));img.src=p;img.style.visibility="visible";hero.style.backgroundImage=`url("${p}")`;}});}
     }
+    function updateModalNav(){const nav=document.querySelector(".title-modal-nav");if(nav)nav.style.display=modalQueue.length>1?"flex":"none";}
+    function navigateTitle(direction){if(!modalQueue.length)return;modalIndex=(modalIndex+direction+modalQueue.length)%modalQueue.length;openTitleModal(modalQueue[modalIndex].id,modalQueue);}
     function closeTitleModal(){const bg=document.getElementById("title-modal-bg");bg.classList.remove("show");bg.querySelectorAll(".title-trailer-bg").forEach(el=>el.remove());document.getElementById("title-modal-hero").classList.remove("has-trailer");document.body.style.overflow="";}
-    document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTitleModal();});
+    document.addEventListener("keydown",e=>{if(!document.getElementById("title-modal-bg").classList.contains("show"))return;if(e.key==="Escape")closeTitleModal();if(e.key==="ArrowLeft")navigateTitle(-1);if(e.key==="ArrowRight")navigateTitle(1);});
 
     function resetAll() {
       if (confirm("Zerar todo o progresso?")) {
@@ -1007,7 +1050,7 @@
       if (!runOnline) found.forEach(x => {
         const row = document.createElement("div"); row.className="search-result";
         const info = document.createElement("div"); info.innerHTML = `<strong>${escapeHTML(x.t)}</strong><small>${escapeHTML(x.universe || (x.saga === "infinito" ? "MCU · Saga do Infinito" : "Multiverso / MCU"))} · ${escapeHTML(x.tp||"Produção")}</small>`;
-        const btn=document.createElement("button"); btn.textContent="Abrir na lista"; btn.onclick=()=>{ sagaFilter="todas"; filterBy="todos"; render(); const el=[...document.querySelectorAll(".card")].find(c=>c.textContent.includes(x.t)); if(el){el.classList.add("open");el.scrollIntoView({behavior:"smooth",block:"center"});} };
+        const btn=document.createElement("button"); btn.textContent="Abrir na lista"; btn.onclick=()=>{ selectedStudio=studioOf(x); document.getElementById("studio-filter").value=selectedStudio; sagaFilter="todas"; filterBy="todos"; render(); const el=[...document.querySelectorAll(".card")].find(c=>c.textContent.includes(x.t)); if(el){el.classList.add("open");el.scrollIntoView({behavior:"smooth",block:"center"});} };
         row.append(info,btn); box.appendChild(row);
       });
       if (runOnline) {
@@ -1061,7 +1104,10 @@
       if(xmen)return {universe:"X-Men / Fox",saga:"custom",priority:"Universo separado",f:"X-Men / Fox"};
       if(fantastic)return {universe:"Quarteto Fantástico",saga:"custom",priority:"Universo separado",f:"Quarteto Fantástico"};
       if(/marvel|blade|punisher|justice|ghost rider|demolidor|daredevil|elektra|man-thing|nick fury/.test(text))return {universe:"Outros universos Marvel",saga:"custom",priority:"Universo separado",f:"Outros universos Marvel"};
-      return null;
+      const companiesList = (detail?.production_companies || []).filter(c=>c && c.name);
+      const preferred = companiesList.find(c=>/warner|universal|paramount|sony|columbia|20th century|20th century fox|disney|pixar|dreamworks|netflix|lionsgate|new line|legendary|a24|focus features|amazon|metro-goldwyn|mgm/i.test(c.name)) || companiesList[0];
+      const studio = preferred?.name || "Outros estúdios";
+      return {universe:studio,saga:"custom",priority:"Estúdio independente",f:studio};
     }
     async function addFromTMDB(r,btn=null){
       const id="tmdb_"+r.media_type+"_"+r.id;
@@ -1070,15 +1116,15 @@
       try{
         const detail=await tmdbFetch(`${r.media_type}/${r.id}`,{language:"pt-BR"});
         const classification=classifyMarvelTitle(r,detail);
-        if(!classification){alert("Não consegui confirmar que esta produção pertence à Marvel. Ela não foi adicionada para evitar títulos de outras franquias.");if(btn){btn.disabled=false;btn.textContent="Adicionar";}return;}
+        if(!classification){alert("Não foi possível identificar o estúdio desta produção no TMDB.");if(btn){btn.disabled=false;btn.textContent="Adicionar";}return;}
         const date=r.release_date||r.first_air_date||detail.release_date||detail.first_air_date||"9999-01-01";
         const releaseSort=Number(date.slice(0,4))*10000+Number(date.slice(5,7)||0)*100+Number(date.slice(8,10)||0);
         const poster=detail.poster_path?`https://image.tmdb.org/t/p/w500${detail.poster_path}`:r.poster_path?`https://image.tmdb.org/t/p/w500${r.poster_path}`:"";
         const isMCU=classification.universe==="MCU";
-        const item={id,t:r.title||r.name||"Título Marvel",saga:classification.saga,universe:classification.universe,priority:classification.priority,releaseSort,tp:r.media_type==="tv"?"Série":"Filme",f:isMCU&&classification.priority==="Complementar"?"MCU · Complementares":classification.f, l:10000+customItems.length,c:10000+customItems.length,ep:date.slice(0,4)||"Ano não informado",s:detail.overview||r.overview||"Sinopse não disponível.",cx:isMCU?"Produção identificada como parte do MCU.":"Produção Marvel organizada em universo independente.",tmdb:r.id,media:r.media_type,poster,backdrop:detail.backdrop_path?`https://image.tmdb.org/t/p/w1280${detail.backdrop_path}`:"",pc:null};
+        const item={id,t:r.title||r.name||"Título Marvel",saga:classification.saga,universe:classification.universe,priority:classification.priority,releaseSort,tp:r.media_type==="tv"?"Série":"Filme",f:isMCU&&classification.priority==="Complementar"?"MCU · Complementares":classification.f, l:10000+customItems.length,c:10000+customItems.length,ep:date.slice(0,4)||"Ano não informado",s:detail.overview||r.overview||"Sinopse não disponível.",cx:isMCU?"Produção identificada como parte do MCU.":`Produção organizada em ${classification.universe}.`,tmdb:r.id,media:r.media_type,poster,backdrop:detail.backdrop_path?`https://image.tmdb.org/t/p/w1280${detail.backdrop_path}`:"",pc:null};
         customItems.push(item);localStorage.setItem("mcuCustomTitlesV1",JSON.stringify(customItems));
-        sagaFilter="todas";filterBy="todos";render();searchCatalog();
-        openTitleModal(id);
+        selectedStudio=studioOf(item);sagaFilter="todas";filterBy="todos";render();searchCatalog();
+        openTitleModal(id, visibleModalItems());
       }catch(e){alert("Não foi possível obter os detalhes deste título no TMDB: "+e.message);if(btn){btn.disabled=false;btn.textContent="Adicionar";}}
     }
     function openAddCustom(){alert("Para manter a organização automática e os dados corretos, adicione títulos pela pesquisa do catálogo TMDB.");}
@@ -1096,7 +1142,7 @@
       const id="custom_"+Date.now();
       customItems.push({id,t:name.trim(),saga:"custom",universe:universe.trim()||"Universo não informado",priority,releaseSort:Number((chronology.match(/\d{4}/)||["9999"])[0])*10000,tp:kind,f:isMCU?(priority.toLowerCase().includes("complement")?"MCU · Complementares":"MCU · Adicionados"):("Universo · "+(universe.trim()||"Outro universo")),l:10000+customItems.length,c:10000+customItems.length,ep:chronology,s:"Título adicionado manualmente.",cx:"Produção cadastrada pelo usuário.",pc:pcCount===null?null:{count:pcCount,where}});
       localStorage.setItem("mcuCustomTitlesV1",JSON.stringify(customItems));
-      sagaFilter="todas"; filterBy="todos"; render(); searchCatalog(); alert("Título adicionado à lista!");
+      selectedStudio=studioOf(customItems[customItems.length-1]); sagaFilter="todas"; filterBy="todos"; render(); searchCatalog(); alert("Título adicionado à lista!");
     }
 
     function closeIO() { document.getElementById("io-modal").classList.remove("show"); }
@@ -1129,6 +1175,7 @@
       }
     }
 
+    document.getElementById("studio-filter").addEventListener("change", e=>{selectedStudio=e.target.value;sagaFilter="todas";filterBy="todos";render();});
     render();
   </script>
 </body>
