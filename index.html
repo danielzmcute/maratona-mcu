@@ -324,36 +324,10 @@
     // Chave secreta embutida ou configurável ocultamente
     let secretTmdbKey = localStorage.getItem("mcuTmdbKey") || "";
 
-    // Player de áudio: aceita arquivos locais escolhidos ou trilhas na pasta sons/
-    const audioPlayer = document.getElementById("marvel-audio");
-    const audioSelect = document.getElementById("audio-track");
-    audioSelect.addEventListener("change", () => {
-      if (!audioSelect.value) return;
-      audioPlayer.src = audioSelect.value;
-      audioPlayer.play().catch(() => {});
-    });
-    document.getElementById("audio-files").addEventListener("change", e => {
-      const files = [...(e.target.files || [])];
-      if (!files.length) return;
-      audioSelect.innerHTML = '<option value="">Áudios selecionados neste computador</option>';
-      files.forEach((file, i) => {
-        const opt = document.createElement("option");
-        opt.value = URL.createObjectURL(file);
-        opt.textContent = file.name;
-        audioSelect.appendChild(opt);
-        if (i === 0) audioSelect.value = opt.value;
-      });
-      audioPlayer.src = audioSelect.value;
-      audioPlayer.play().catch(() => {});
-    });
-
-
-
     // Spotify Web API: Authorization Code com PKCE (sem Client Secret no site estatico).
     const SPOTIFY_CLIENT_ID = "b77b9d66cc66461e80032234fa8181f9";
     const SPOTIFY_REDIRECT_URI = "https://danielzmcute.github.io/maratona-mcu/";
     const SPOTIFY_SCOPES = ["playlist-read-private", "playlist-read-collaborative", "user-read-private"].join(" ");
-    const spotifyInput = document.getElementById("spotify-url");
     const spotifyFrame = document.getElementById("spotify-frame");
     const spotifyStatus = document.getElementById("spotify-status");
     const spotifyLibrary = document.getElementById("spotify-library");
@@ -420,7 +394,7 @@
           try{const data=await spotifyApi("search?"+new URLSearchParams({q:"artist:\""+item.name+"\"",type:"track",limit:"12"}));spotifyResults.innerHTML="";for(const track of data.tracks?.items||[])spotifyResults.appendChild(spotifyResultCard(track,"Música"));if(!spotifyResults.children.length)spotifyResults.textContent="Nenhuma música encontrada para este artista.";else setSpotifyStatus("Músicas de "+item.name+". Escolha uma para tocar.");}
           catch(e){spotifyResults.textContent="";setSpotifyStatus(e.message);}return;
         }
-        if(item.external_urls?.spotify){spotifyInput.value=item.external_urls.spotify;showSpotifyEmbed(item.external_urls.spotify);}
+        if(item.external_urls?.spotify){showSpotifyEmbed(item.external_urls.spotify);}
       });return card;
     }
     async function spotifySearch(){
@@ -449,11 +423,9 @@
     document.getElementById("spotify-search-btn").addEventListener("click",spotifySearch);
     document.getElementById("spotify-search").addEventListener("keydown",e=>{if(e.key==="Enter")spotifySearch();});
     document.getElementById("spotify-my-playlists").addEventListener("click",spotifyMyPlaylists);
-    document.getElementById("spotify-load").addEventListener("click",()=>showSpotifyEmbed(spotifyInput.value));
-    spotifyInput.addEventListener("keydown",e=>{if(e.key==="Enter")showSpotifyEmbed(spotifyInput.value);});
-    document.getElementById("spotify-clear").addEventListener("click",()=>{spotifyInput.value="";spotifyFrame.innerHTML="";spotifyFrame.classList.remove("show");localStorage.removeItem("mcuSpotifyUrl");});
+    document.getElementById("spotify-clear").addEventListener("click",()=>{spotifyFrame.innerHTML="";spotifyFrame.classList.remove("show");localStorage.removeItem("mcuSpotifyUrl");});
     handleSpotifyCallback().then(updateSpotifyAuthUI);
-    const savedSpotifyUrl=localStorage.getItem("mcuSpotifyUrl");if(savedSpotifyUrl){spotifyInput.value=savedSpotifyUrl;showSpotifyEmbed(savedSpotifyUrl,false);}
+    const savedSpotifyUrl=localStorage.getItem("mcuSpotifyUrl");if(savedSpotifyUrl){showSpotifyEmbed(savedSpotifyUrl,false);}
 
     const DB = [
       // SAGA DO INFINITO (FASES 1 A 3 - ATÉ ULTIMATO)
