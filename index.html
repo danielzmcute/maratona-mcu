@@ -169,22 +169,23 @@
 
 
     /* Spotify flutuante, compacto e minimizável */
-    .spotify-launcher{position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid #1ed760;border-radius:999px;background:#101712;color:#fff;box-shadow:0 8px 30px #0009;font-weight:750;cursor:pointer}
-    .spotify-mark{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#1ed760;color:#061108;font-size:16px;font-weight:900}
-    .spotify-launcher-sub{font-size:.75rem;color:#b5c7ba;font-weight:500}
-    .spotify-panel{display:none;position:fixed;right:22px;bottom:22px;z-index:1201;width:min(430px,calc(100vw - 28px));max-height:min(760px,calc(100vh - 44px));overflow:auto;background:rgba(18,18,18,.78);backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);border:1px solid rgba(255,255,255,.16);border-radius:17px;padding:14px;color:#fff;box-shadow:0 18px 65px #0009}
-    .spotify-panel.open{display:block}
-    .spotify-topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px;border-bottom:1px solid #303030}
-    .spotify-brand{display:flex;align-items:center;gap:10px}.spotify-brand b,.spotify-brand small{display:block}.spotify-brand b{font-size:1.05rem}.spotify-brand small{color:#aaa;font-size:.72rem;margin-top:2px}
-    .spotify-window-actions{display:flex;gap:6px}.spotify-window-actions button{width:32px;height:30px;border:0;border-radius:7px;background:#282828;color:#fff;font-size:1.2rem;cursor:pointer}
-    .spotify-auth-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.spotify-status{font-size:.76rem;color:#b3b3b3;flex:1;min-width:150px}
+    .spotify-launcher{position:fixed;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);z-index:1200;display:flex;align-items:center;gap:10px;padding:12px 17px;border:1px solid rgba(30,215,96,.75);border-radius:999px;background:rgba(12,22,16,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;box-shadow:0 10px 34px #0008;font-weight:750;cursor:pointer;transition:transform .2s,background .2s}
+    .spotify-launcher:hover{transform:translateY(-2px);background:rgba(18,42,26,.92)}
+    .spotify-mark{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#1ed760;color:#061108;font-size:16px;font-weight:900;box-shadow:0 0 18px #1ed76044}
+    .spotify-launcher-sub{font-size:.75rem;color:#c6d8ca;font-weight:500}
+    .spotify-panel{display:none;position:fixed;right:clamp(8px,2vw,24px);bottom:clamp(8px,2vw,24px);z-index:1201;width:min(440px,calc(100vw - 24px));max-height:min( min(760px, calc(100dvh - 24px)), 90vh);overflow:auto;overscroll-behavior:contain;background:rgba(12,16,14,.72);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:clamp(12px,3vw,18px);color:#fff;box-shadow:0 22px 75px #000a,inset 0 1px rgba(255,255,255,.08)}
+    .spotify-panel.open{display:block;animation:spotifyIn .22s ease-out}@keyframes spotifyIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+    .spotify-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .spotify-brand{display:flex;align-items:center;gap:10px;min-width:0}.spotify-brand b,.spotify-brand small{display:block}.spotify-brand b{font-size:1.05rem;letter-spacing:.01em}.spotify-brand small{color:#b5bdb7;font-size:.72rem;margin-top:2px}
+    .spotify-window-actions{display:flex;gap:6px;flex:none}.spotify-window-actions button{width:34px;height:32px;border:1px solid #ffffff12;border-radius:10px;background:rgba(255,255,255,.09);color:#fff;font-size:1.2rem;cursor:pointer}.spotify-window-actions button:hover{background:rgba(255,255,255,.17)}
+    .spotify-auth-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:13px 0}.spotify-status{font-size:.76rem;color:#c0c8c2;flex:1;min-width:150px;line-height:1.4}
     .spotify-load{background:#1ed760!important;color:#07130b!important;border-color:#1ed760!important;font-weight:750!important}
-    .spotify-search-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin:12px 0}.spotify-search-row input{grid-column:1/-1;width:100%;background:#242424;color:#fff;border:1px solid #444;border-radius:8px;padding:12px;font-size:.9rem}.spotify-search-row button{padding:9px 12px;border-radius:20px}
-    .spotify-tabs{display:flex;justify-content:space-between;gap:8px;color:#aaa;font-size:.72rem;margin:8px 0}.spotify-tabs a{color:#1ed760;text-decoration:none;white-space:nowrap}
-    .spotify-results{display:grid;grid-template-columns:1fr;gap:7px;margin:10px 0;max-height:250px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent;padding-right:4px}
-    .spotify-result{display:flex;gap:11px;align-items:center;text-align:left;background:#202020;border:0;border-radius:8px;padding:8px;color:#fff;cursor:pointer;min-width:0;width:100%}.spotify-result:hover{background:#303030}.spotify-result img{width:48px;height:48px;object-fit:cover;border-radius:5px;background:#333;flex:none}.spotify-result span{min-width:0}.spotify-result b,.spotify-result small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spotify-result b{font-size:.84rem}.spotify-result small{color:#aaa;font-size:.72rem;margin-top:4px}
-    .spotify-frame{display:none;margin-top:10px;border-radius:10px;overflow:hidden;background:#202020}.spotify-frame.show{display:block}.spotify-frame iframe{display:block;width:100%;height:152px;border:0}.spotify-bottom{display:flex;justify-content:space-between;align-items:center;color:#aaa;font-size:.7rem;margin-top:10px}.spotify-bottom button{font-size:.72rem;padding:6px 9px;border-radius:7px}
-    @media(max-width:600px){.spotify-launcher{right:12px;bottom:12px}.spotify-panel{right:8px;bottom:8px;width:calc(100vw - 16px);max-height:calc(100vh - 16px)}.spotify-search-row{grid-template-columns:1fr 1fr}.spotify-search-row input{grid-column:1/-1}}
+    .spotify-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin:13px 0}.spotify-search-row input{grid-column:1/-1;width:100%;background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 13px;font-size:.9rem;outline:none}.spotify-search-row input:focus{border-color:#1ed760;box-shadow:0 0 0 3px #1ed76022}.spotify-search-row button{padding:9px 13px;border-radius:999px}
+    .spotify-tabs{display:flex;justify-content:space-between;gap:8px;color:#aeb7b0;font-size:.72rem;margin:8px 1px}.spotify-tabs a{color:#1ed760;text-decoration:none;white-space:nowrap}
+    .spotify-results{display:grid;grid-template-columns:1fr;gap:7px;margin:11px 0;max-height:min(34vh,270px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.24) transparent;padding:2px 5px 2px 0}
+    .spotify-result{display:flex;gap:11px;align-items:center;text-align:left;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.055);border-radius:12px;padding:9px;color:#fff;cursor:pointer;min-width:0;width:100%;transition:background .15s,border-color .15s}.spotify-result:hover{background:rgba(255,255,255,.14);border-color:#1ed76055}.spotify-result img{width:50px;height:50px;object-fit:cover;border-radius:8px;background:#333;flex:none}.spotify-result span{min-width:0}.spotify-result b,.spotify-result small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spotify-result b{font-size:.85rem}.spotify-result small{color:#b4bdb6;font-size:.73rem;margin-top:4px}
+    .spotify-frame{display:none;margin-top:12px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06);box-shadow:0 8px 24px #0004}.spotify-frame.show{display:block}.spotify-frame iframe{display:block;width:100%;height:152px;border:0}.spotify-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#aeb7b0;font-size:.72rem;margin-top:12px}.spotify-bottom button{font-size:.72rem;padding:7px 10px;border-radius:9px}
+    @media(max-width:600px){.spotify-launcher{right:12px;bottom:12px;padding:10px 13px}.spotify-launcher-sub{display:none}.spotify-panel{right:8px;bottom:8px;width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:18px}.spotify-search-row{grid-template-columns:1fr 1fr}.spotify-search-row input{grid-column:1/-1}.spotify-results{max-height:30dvh}.spotify-auth-row{align-items:flex-start}}
 
     /* Rolagem discreta e translúcida */
     *{scrollbar-width:thin;scrollbar-color:rgba(210,220,230,.24) transparent}
@@ -252,7 +253,6 @@
         <div class="spotify-results" id="spotify-results"></div>
       </div>
       <div class="spotify-frame" id="spotify-frame" aria-live="polite"></div>
-      <p class="spotify-volume-note">O volume da música é controlado pelo próprio player do Spotify ou pelo dispositivo. O player incorporado não disponibiliza um controle de volume externo para esta página.</p>
       <div class="spotify-bottom"><span>Player oficial Spotify</span><button id="spotify-clear" type="button">Limpar reprodução</button></div>
     </section>
 
@@ -270,7 +270,7 @@
         <button onclick="openAddCustom()">Adicionar título</button>
       </div>
       <div id="search-results" class="search-results"></div>
-      <p class="pc-info">A busca online consulta filmes e séries do catálogo TMDB (não apenas os títulos já cadastrados). Na primeira utilização, conecte uma chave gratuita do TMDB. Ao adicionar, escolha MCU ou outro universo; o título fica salvo nesta página.</p>
+      <p class="pc-info">A busca online consulta filmes e séries do catálogo TMDB. Ao adicionar, escolha a seção correta: MCU, Sony, X-Men/Fox, Quarteto Fantástico ou outro universo Marvel. Produções fora do MCU ficam em listas independentes e não alteram a sequência dos Vingadores.</p>
     </div>
 
     <div class="box controls-box">
@@ -940,18 +940,34 @@
     }
     function addFromTMDB(r){
       const title=r.title||r.name||"Título Marvel";
-      const universe=prompt("Universo: digite MCU ou o nome de outro universo (X-Men/Fox, Sony, Quarteto Fantástico etc.).","MCU"); if(universe===null)return;
-      const kind=r.media_type==="tv"?"Série":"Filme";
-      const chronology=prompt("Posição cronológica (ano ou descrição). Se não souber, deixe A definir:", (r.release_date||r.first_air_date||"").slice(0,4)||"A definir")||"A definir";
-      const pcRaw=prompt("Quantidade de cenas pós-créditos? Deixe vazio se ainda não souber:","");
-      const pcCount=pcRaw.trim()===""?null:Math.max(0,parseInt(pcRaw,10)||0);
-      const where=pcCount===null?[]:(prompt("Indique Durante e/ou Após os créditos:","")||"").split(",").map(v=>v.trim()).filter(Boolean);
-      const isMCU=universe.trim().toLowerCase()==="mcu";
-      const priority=isMCU ? (prompt("Importância no MCU: Principal ou Complementar? (Complementar = acompanha a sequência por data de lançamento)","Principal")||"Principal") : "Universo separado";
       const id="tmdb_"+r.media_type+"_"+r.id;
-      if(customItems.some(x=>x.id===id)) { alert("Esse título já está cadastrado."); return; }
-      customItems.push({id,t:title,saga:"custom",universe:universe.trim()||"Outro universo",priority,releaseSort:Number((r.release_date||r.first_air_date||"9999").slice(0,4))*10000+Number((r.release_date||r.first_air_date||"0000").slice(5,7)||0)*100+Number((r.release_date||r.first_air_date||"0000").slice(8,10)||0),tp:kind,f:isMCU?(priority.toLowerCase().includes("complement")?"MCU · Complementares":"MCU · Adicionados"):("Universo · "+(universe.trim()||"Outro universo")),l:10000+customItems.length,c:10000+customItems.length,ep:chronology, s:r.overview||"Sinopse não disponível.",cx:"Adicionado a partir da pesquisa TMDB.",tmdb:r.id,media:r.media_type,pc:pcCount===null?null:{count:pcCount,where}});
-      localStorage.setItem("mcuCustomTitlesV1",JSON.stringify(customItems)); render(); searchCatalog(); alert("Título adicionado à lista!");
+      if(customItems.some(x=>x.id===id) || DB.some(x=>x.tmdb===r.id && x.media===r.media_type)) { alert("Esse título já está cadastrado."); return; }
+      const kind=r.media_type==="tv"?"Série":"Filme";
+      const year=(r.release_date||r.first_air_date||"").slice(0,4)||"Ano não informado";
+      // Só classifica automaticamente como MCU quando o ID TMDB já consta na lista principal.
+      const knownMCU=DB.some(x=>x.tmdb===r.id && x.media===r.media_type && (x.saga==="infinito"||x.saga==="doomsday"));
+      let universe;
+      if(knownMCU){ universe="MCU"; }
+      else {
+        const choice=prompt("Em qual seção deseja guardar esta produção?\n\nDigite: MCU, Sony, X-Men/Fox, Quarteto Fantástico ou Outro universo.\n\nExemplo: Homem-Aranha (2002) → Sony.", "Outro universo");
+        if(choice===null)return;
+        const normalized=choice.trim().toLowerCase();
+        if(["mcu","sony","x-men","x-men/fox","fox","quarteto fantástico","quarteto fantastico"].includes(normalized)){
+          universe=normalized==="fox"||normalized==="x-men"?"X-Men / Fox":normalized==="quarteto fantastico"?"Quarteto Fantástico":normalized==="mcu"?"MCU":choice.trim();
+        } else universe=choice.trim()||"Outros universos Marvel";
+      }
+      const chronology=prompt("Ano/posição cronológica (pode deixar o ano de lançamento sugerido):",year)||year;
+      const isMCU=universe.toLowerCase()==="mcu";
+      const priority=isMCU ? (prompt("Importância no MCU: Principal ou Complementar?", "Principal")||"Principal") : "Universo separado";
+      const pcRaw=prompt("Quantidade de cenas pós-créditos? Deixe vazio se ainda não souber:","");
+      const pcCount=pcRaw===null||pcRaw.trim()===""?null:Math.max(0,parseInt(pcRaw,10)||0);
+      const where=pcCount===null?[]:(prompt("Indique Durante e/ou Após os créditos:","")||"").split(",").map(v=>v.trim()).filter(Boolean);
+      const date=(r.release_date||r.first_air_date||"9999-01-01");
+      const releaseSort=Number(date.slice(0,4))*10000+Number(date.slice(5,7)||0)*100+Number(date.slice(8,10)||0);
+      customItems.push({id,t:title,saga:"custom",universe,priority,releaseSort,tp:kind,f:isMCU?(priority.toLowerCase().includes("complement")?"MCU · Complementares":"MCU · Adicionados"):"Universo · "+universe,l:10000+customItems.length,c:10000+customItems.length,ep:chronology,s:r.overview||"Sinopse não disponível.",cx:isMCU?"Produção adicionada à seção do MCU.":"Produção Marvel adicionada à seção independente "+universe+".",tmdb:r.id,media:r.media_type,pc:pcCount===null?null:{count:pcCount,where}});
+      localStorage.setItem("mcuCustomTitlesV1",JSON.stringify(customItems));
+      sagaFilter="todas";filterBy="todos";render();searchCatalog();
+      alert(isMCU?"Título adicionado à seção MCU!":"Título adicionado à seção "+universe+"!");
     }
     function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
     function openAddCustom(){
