@@ -1211,219 +1211,244 @@
 
   let srcVideoOriginal = null;
 
-  function spTrocarAba(aba) {
-document.getElementById('tab-spotify').classList.toggle('ativa', aba === 'spotify');
-document.getElementById('tab-local').classList.toggle('ativa', aba === 'local');
-document.getElementById('tab-video').classList.toggle('ativa', aba === 'video');
-const logado = !!localStorage.getItem('sp_access_token');
-document.getElementById('sp-api-login-box').style.display = (aba === 'spotify' && !logado) ? 'flex' : 'none';
-document.getElementById('sp-api-conteudo').style.display = (aba === 'spotify' && logado) ? 'flex' : 'none';
-document.getElementById('sp-local-conteudo').style.display = (aba === 'local') ? 'flex' : 'none';
-document.getElementById('sp-video-conteudo').style.display = (aba === 'video') ? 'flex' : 'none';
-}
-// Funções do Vídeo de Fundo 4K
-function spObterOuCriarVideoFundo() {
-let vid = document.querySelector('video');
-if (!vid) {
-vid = document.createElement('video');
-vid.autoplay = true;
-vid.loop = true;
-vid.muted = true;
-vid.playsInline = true;
-vid.style.cssText = 'position:fixed; top:0; left:0; width:100vw; height:100vh; object-fit:cover; z-index:-1; pointer-events:none; opacity:0.35;';
-document.body.prepend(vid);
-}
-return vid;
-}
-function spTrocarVideoFundo(input) {
-const file = input.files[0];
-if (!file) return;
-const vid = spObterOuCriarVideoFundo();
-if (srcVideoOriginal === null) {
-const sourceTag = vid.querySelector('source');
-srcVideoOriginal = vid.currentSrc || vid.src || (sourceTag ? sourceTag.src : '');
-}
-const blobUrl = URL.createObjectURL(file);
-vid.innerHTML = '';
-vid.src = blobUrl;
-vid.muted = true;
-vid.loop = true;
-vid.play().catch(function() {});
-document.getElementById('sp-video-status').textContent = 'Ativo: ' + file.name;
-}
-function spAlternarPauseVideo() {
-const vid = document.querySelector('video');
-if (!vid) return;
-if (vid.paused) vid.play(); else vid.pause();
-}
-function spRestaurarVideoPadrao() {
-const vid = document.querySelector('video');
-if (!vid || srcVideoOriginal === null) return;
-vid.src = srcVideoOriginal;
-vid.play().catch(function() {});
-document.getElementById('sp-video-status').textContent = 'Vídeo padrão restaurado';
-}
-// Funções de Áudio Local
-function spTocarTrilhaPasta(caminho) {
-if (!caminho) return;
-const audio = document.getElementById('sp-audio-local');
-const select = document.getElementById('sp-local-select');
-audio.src = caminho;
-document.getElementById('sp-local-nome-faixa').textContent = 'Tocando: ' + select.options[select.selectedIndex].text;
-audio.play().catch(function() {});
-}
-function spCarregarAudioComputador(input) {
-const file = input.files[0];
-if (!file) return;
-const audio = document.getElementById('sp-audio-local');
-audio.src = URL.createObjectURL(file);
-document.getElementById('sp-local-nome-faixa').textContent = 'Arquivo: ' + file.name;
-audio.play();
-}
-// Autenticação e API Spotify
-function spGerarString(len) {
-const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-return Array.from(crypto.getRandomValues(new Uint8Array(len))).map(function(x) { return chars[x % chars.length]; }).join('');
-}
-async function spGerarChallenge(verifier) {
-const data = new TextEncoder().encode(verifier);
-const digest = await crypto.subtle.digest('SHA-256', data);
-return btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/+/g, '-').replace(///g, '_').replace(/=+$/, '');
-}
-async function spIniciarLogin() {
-const verifier = spGerarString(64);
-const challenge = await spGerarChallenge(verifier);
-localStorage.setItem('sp_pkce_verifier', verifier);
-const params = new URLSearchParams({
-client_id: SP_CLIENT_ID,
-response_type: 'code',
-redirect_uri: SP_REDIRECT_URI,
-scope: SP_SCOPES,
-code_challenge_method: 'S256',
-code_challenge: challenge
-});
-window.location.href = SP_AUTH_URL + '?' + params.toString();
-}
-async function spTrocarCodigo(code) {
-const verifier = localStorage.getItem('sp_pkce_verifier');
-const res = await fetch(SP_TOKEN_URL, {
-method: 'POST',
-headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-body: new URLSearchParams({
-client_id: SP_CLIENT_ID,
-grant_type: 'authorization_code',
-code: code,
-redirect_uri: SP_REDIRECT_URI,
-code_verifier: verifier
-})
-});
-const data = await res.json();
-if (data.access_token) {
-localStorage.setItem('sp_access_token', data.access_token);
-window.history.replaceState({}, document.title, window.location.pathname);
-spAbrirPainel();
-}
-}
-function spAbrirPainel() {
-document.getElementById('sp-btn-playlists').style.display = 'inline-block';
-document.getElementById('sp-btn-refresh').style.display = 'inline-block';
-document.getElementById('sp-btn-sair').style.display = 'inline-block';
-spTrocarAba('spotify');
-const ultimo = localStorage.getItem('meuSpotifyEmbed');
-document.getElementById('sp-api-iframe').src = (ultimo && ultimo.startsWith(SP_EMBED_BASE))
-? ultimo
-: SP_EMBED_BASE + '/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0';
-spCarregarPlaylists(false);
-}
-async function spFetch(endpoint) {
-const token = localStorage.getItem('sp_access_token');
-const res = await fetch(SP_API_BASE + endpoint, { headers: { Authorization: 'Bearer ' + token } });
-if (res.status === 401) { spSair(); return null; }
-return res.json();
-}
-function spDesenharPastas(items) {
-const lista = document.getElementById('sp-api-lista');
-lista.innerHTML = items.map(function(p) {
-const nomeLimpo = p.name.replace(/'/g, "\'").replace(/"/g, '"');
-return '' +
-'📁 ' + p.name + '' +
-'Tocar' +
-'';
-}).join('');
-}
-async function spCarregarPlaylists(forcarAtualizacao) {
-document.getElementById('sp-nav-bar').style.display = 'none';
-const lista = document.getElementById('sp-api-lista');
-// Carrega instantaneamente do cache se existir
-const cache = localStorage.getItem('sp_cache_playlists');
-if (cache && !forcarAtualizacao) {
-try {
-spDesenharPastas(JSON.parse(cache));
-return;
-} catch (e) {}
-}
-lista.innerHTML = 'Carregando suas pastas...';
-const data = await spFetch('/me/playlists?limit=40');
-if (!data || !data.items) return;
-const simplificado = data.items.map(function(p) { return { id: p.id, name: p.name }; });
-localStorage.setItem('sp_cache_playlists', JSON.stringify(simplificado));
-spDesenharPastas(simplificado);
-}
-async function spAbrirMusicasDaPlaylist(playlistId, nomePlaylist) {
-document.getElementById('sp-nav-bar').style.display = 'flex';
-document.getElementById('sp-pasta-atual').textContent = '📁 ' + nomePlaylist;
-const lista = document.getElementById('sp-api-lista');
-lista.innerHTML = 'Abrindo músicas...';
-const data = await spFetch('/playlists/' + playlistId + '/tracks?limit=50');
-if (!data || !data.items) return;
-const faixas = data.items
-.filter(function(item) { return item.track && item.track.id; })
-.map(function(item) {
-const artista = (item.track.artists && item.track.artists[0]) ? item.track.artists[0].name : '';
-return { titulo: '🎵 ' + item.track.name + (artista ? ' — ' + artista : ''), tipo: 'track', id: item.track.id };
-});
-spRenderizarFaixas(faixas);
-}
-async function spBuscar() {
-const q = document.getElementById('sp-api-input').value.trim();
-if (!q) return;
-document.getElementById('sp-nav-bar').style.display = 'flex';
-document.getElementById('sp-pasta-atual').textContent = '🔍 Busca: ' + q;
-const lista = document.getElementById('sp-api-lista');
-lista.innerHTML = 'Buscando...';
-const data = await spFetch('/search?q=' + encodeURIComponent(q) + '&type=track,playlist&limit=20');
-if (!data) return;
-const itens = [];
-if (data.tracks && data.tracks.items) {
-data.tracks.items.forEach(function(t) {
-const artista = (t.artists && t.artists[0]) ? t.artists[0].name : '';
-itens.push({ titulo: '🎵 ' + t.name + (artista ? ' — ' + artista : ''), tipo: 'track', id: t.id });
-});
-}
-if (data.playlists && data.playlists.items) {
-data.playlists.items.forEach(function(p) {
-if (p) itens.push({ titulo: '📁 ' + p.name, tipo: 'playlist', id: p.id, isPasta: true, nomePuro: p.name });
-});
-}
-spRenderizarFaixas(itens);
-}
-function spRenderizarFaixas(itens) {
-const lista = document.getElementById('sp-api-lista');
-if (!itens.length) {
-lista.innerHTML = 'Nenhuma música encontrada.';
-return;
-}
-lista.innerHTML = itens.map(function(item) {
-const nomeLimpo = item.nomePuro ? item.nomePuro.replace(/'/g, "\'").replace(/"/g, '"') : '';
-const acaoNome = item.isPasta
-? 'onclick="spAbrirMusicasDaPlaylist('' + item.id + '', '' + nomeLimpo + '')"'
-: 'onclick="spTocar('' + item.tipo + '', '' + item.id + '')"';
-return '' +
-'<span class="sp-item-nome" ' + acaoNome + '>' + item.titulo + '' +
-'Tocar' +
-'';
-}).join('');
-}
+   function spTrocarAba(aba) {
+    document.getElementById('tab-spotify').classList.toggle('ativa', aba === 'spotify');
+    document.getElementById('tab-local').classList.toggle('ativa', aba === 'local');
+    document.getElementById('tab-video').classList.toggle('ativa', aba === 'video');
+
+    const logado = !!localStorage.getItem('sp_access_token');
+    document.getElementById('sp-api-login-box').style.display = (aba === 'spotify' && !logado) ? 'flex' : 'none';
+    document.getElementById('sp-api-conteudo').style.display = (aba === 'spotify' && logado) ? 'flex' : 'none';
+    document.getElementById('sp-local-conteudo').style.display = (aba === 'local') ? 'flex' : 'none';
+    document.getElementById('sp-video-conteudo').style.display = (aba === 'video') ? 'flex' : 'none';
+  }
+
+  function spObterOuCriarVideoFundo() {
+    let vid = document.querySelector('video');
+    if (!vid) {
+      vid = document.createElement('video');
+      vid.autoplay = true;
+      vid.loop = true;
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.style.cssText = 'position:fixed; top:0; left:0; width:100vw; height:100vh; object-fit:cover; z-index:-1; pointer-events:none; opacity:0.35;';
+      document.body.prepend(vid);
+    }
+    return vid;
+  }
+
+  function spTrocarVideoFundo(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const vid = spObterOuCriarVideoFundo();
+    if (srcVideoOriginal === null) {
+      const sourceTag = vid.querySelector('source');
+      srcVideoOriginal = vid.currentSrc || vid.src || (sourceTag ? sourceTag.src : '');
+    }
+    const blobUrl = URL.createObjectURL(file);
+    vid.innerHTML = '';
+    vid.src = blobUrl;
+    vid.muted = true;
+    vid.loop = true;
+    vid.play().catch(function() {});
+    document.getElementById('sp-video-status').textContent = 'Ativo: ' + file.name;
+  }
+
+  function spAlternarPauseVideo() {
+    const vid = document.querySelector('video');
+    if (!vid) return;
+    if (vid.paused) vid.play(); else vid.pause();
+  }
+
+  function spRestaurarVideoPadrao() {
+    const vid = document.querySelector('video');
+    if (!vid || srcVideoOriginal === null) return;
+    vid.src = srcVideoOriginal;
+    vid.play().catch(function() {});
+    document.getElementById('sp-video-status').textContent = 'Vídeo padrão restaurado';
+  }
+
+  function spTocarTrilhaPasta(caminho) {
+    if (!caminho) return;
+    const audio = document.getElementById('sp-audio-local');
+    const select = document.getElementById('sp-local-select');
+    audio.src = caminho;
+    document.getElementById('sp-local-nome-faixa').textContent = 'Tocando: ' + select.options[select.selectedIndex].text;
+    audio.play().catch(function() {});
+  }
+
+  function spCarregarAudioComputador(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const audio = document.getElementById('sp-audio-local');
+    audio.src = URL.createObjectURL(file);
+    document.getElementById('sp-local-nome-faixa').textContent = 'Arquivo: ' + file.name;
+    audio.play();
+  }
+
+  function spGerarString(len) {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    return Array.from(crypto.getRandomValues(new Uint8Array(len))).map(function(x) { return chars[x % chars.length]; }).join('');
+  }
+
+  async function spGerarChallenge(verifier) {
+    const data = new TextEncoder().encode(verifier);
+    const digest = await crypto.subtle.digest('SHA-256', data);
+    return btoa(String.fromCharCode(...new Uint8Array(digest)))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  async function spIniciarLogin() {
+    const verifier = spGerarString(64);
+    const challenge = await spGerarChallenge(verifier);
+    localStorage.setItem('sp_pkce_verifier', verifier);
+    const params = new URLSearchParams({
+      client_id: SP_CLIENT_ID,
+      response_type: 'code',
+      redirect_uri: SP_REDIRECT_URI,
+      scope: SP_SCOPES,
+      code_challenge_method: 'S256',
+      code_challenge: challenge
+    });
+    window.location.href = SP_AUTH_URL + '?' + params.toString();
+  }
+
+  async function spTrocarCodigo(code) {
+    const verifier = localStorage.getItem('sp_pkce_verifier');
+    const res = await fetch(SP_TOKEN_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: SP_CLIENT_ID,
+        grant_type: 'authorization_code',
+        code: code,
+        redirect_uri: SP_REDIRECT_URI,
+        code_verifier: verifier
+      })
+    });
+    const data = await res.json();
+    if (data.access_token) {
+      localStorage.setItem('sp_access_token', data.access_token);
+      window.history.replaceState({}, document.title, window.location.pathname);
+      spAbrirPainel();
+    }
+  }
+
+  function spAbrirPainel() {
+    document.getElementById('sp-btn-playlists').style.display = 'inline-block';
+    document.getElementById('sp-btn-refresh').style.display = 'inline-block';
+    document.getElementById('sp-btn-sair').style.display = 'inline-block';
+    spTrocarAba('spotify');
+
+    const ultimo = localStorage.getItem('meuSpotifyEmbed');
+    document.getElementById('sp-api-iframe').src = (ultimo && ultimo.startsWith(SP_EMBED_BASE))
+      ? ultimo
+      : SP_EMBED_BASE + '/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0';
+
+    spCarregarPlaylists(false);
+  }
+
+  async function spFetch(endpoint) {
+    const token = localStorage.getItem('sp_access_token');
+    const res = await fetch(SP_API_BASE + endpoint, { headers: { Authorization: 'Bearer ' + token } });
+    if (res.status === 401) { spSair(); return null; }
+    return res.json();
+  }
+
+  function spDesenharPastas(items) {
+    const lista = document.getElementById('sp-api-lista');
+    lista.innerHTML = items.map(function(p) {
+      const nomeLimpo = p.name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+      return '<div class="sp-api-item">' +
+        '<span class="sp-item-nome" onclick="spAbrirMusicasDaPlaylist(\'' + p.id + '\', \'' + nomeLimpo + '\')" title="Clique para ver as músicas">📁 ' + p.name + '</span>' +
+        '<button class="sp-api-tocar" onclick="spTocar(\'playlist\', \'' + p.id + '\')">Tocar</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  async function spCarregarPlaylists(forcarAtualizacao) {
+    document.getElementById('sp-nav-bar').style.display = 'none';
+    const lista = document.getElementById('sp-api-lista');
+
+    const cache = localStorage.getItem('sp_cache_playlists');
+    if (cache && !forcarAtualizacao) {
+      try {
+        spDesenharPastas(JSON.parse(cache));
+        return;
+      } catch (e) {}
+    }
+
+    lista.innerHTML = '<div style="padding:10px; color:#888; font-size:12px;">Carregando suas pastas...</div>';
+    const data = await spFetch('/me/playlists?limit=40');
+    if (!data || !data.items) return;
+
+    const simplificado = data.items.map(function(p) { return { id: p.id, name: p.name }; });
+    localStorage.setItem('sp_cache_playlists', JSON.stringify(simplificado));
+    spDesenharPastas(simplificado);
+  }
+
+  async function spAbrirMusicasDaPlaylist(playlistId, nomePlaylist) {
+    document.getElementById('sp-nav-bar').style.display = 'flex';
+    document.getElementById('sp-pasta-atual').textContent = '📁 ' + nomePlaylist;
+    const lista = document.getElementById('sp-api-lista');
+    lista.innerHTML = '<div style="padding:10px; color:#888; font-size:12px;">Abrindo músicas...</div>';
+
+    const data = await spFetch('/playlists/' + playlistId + '/tracks?limit=50');
+    if (!data || !data.items) return;
+
+    const faixas = data.items
+      .filter(function(item) { return item.track && item.track.id; })
+      .map(function(item) {
+        const artista = (item.track.artists && item.track.artists[0]) ? item.track.artists[0].name : '';
+        return { titulo: '🎵 ' + item.track.name + (artista ? ' — ' + artista : ''), tipo: 'track', id: item.track.id };
+      });
+
+    spRenderizarFaixas(faixas);
+  }
+
+  async function spBuscar() {
+    const q = document.getElementById('sp-api-input').value.trim();
+    if (!q) return;
+    document.getElementById('sp-nav-bar').style.display = 'flex';
+    document.getElementById('sp-pasta-atual').textContent = '🔍 Busca: ' + q;
+    const lista = document.getElementById('sp-api-lista');
+    lista.innerHTML = '<div style="padding:10px; color:#888; font-size:12px;">Buscando...</div>';
+
+    const data = await spFetch('/search?q=' + encodeURIComponent(q) + '&type=track,playlist&limit=20');
+    if (!data) return;
+
+    const itens = [];
+    if (data.tracks && data.tracks.items) {
+      data.tracks.items.forEach(function(t) {
+        const artista = (t.artists && t.artists[0]) ? t.artists[0].name : '';
+        itens.push({ titulo: '🎵 ' + t.name + (artista ? ' — ' + artista : ''), tipo: 'track', id: t.id });
+      });
+    }
+    if (data.playlists && data.playlists.items) {
+      data.playlists.items.forEach(function(p) {
+        if (p) itens.push({ titulo: '📁 ' + p.name, tipo: 'playlist', id: p.id, isPasta: true, nomePuro: p.name });
+      });
+    }
+    spRenderizarFaixas(itens);
+  }
+
+  function spRenderizarFaixas(itens) {
+    const lista = document.getElementById('sp-api-lista');
+    if (!itens.length) {
+      lista.innerHTML = '<div style="padding:10px; color:#888; font-size:12px;">Nenhuma música encontrada.</div>';
+      return;
+    }
+    lista.innerHTML = itens.map(function(item) {
+      const nomeLimpo = item.nomePuro ? item.nomePuro.replace(/'/g, "\\'").replace(/"/g, '&quot;') : '';
+      const acaoNome = item.isPasta
+        ? 'onclick="spAbrirMusicasDaPlaylist(\'' + item.id + '\', \'' + nomeLimpo + '\')"'
+        : 'onclick="spTocar(\'' + item.tipo + '\', \'' + item.id + '\')"';
+      return '<div class="sp-api-item">' +
+        '<span class="sp-item-nome" ' + acaoNome + ' title="' + item.titulo + '">' + item.titulo + '</span>' +
+        '<button class="sp-api-tocar" onclick="spTocar(\'' + item.tipo + '\', \'' + item.id + '\')">Tocar</button>' +
+      '</div>';
+    }).join('');
+  }
 function spTocar(tipo, id) {
 const embedUrl = SP_EMBED_BASE + '/' + tipo + '/' + id + '?utm_source=generator&theme=0';
 document.getElementById('sp-api-iframe').src = embedUrl;
@@ -1459,6 +1484,7 @@ spTrocarCodigo(params.get('code'));
 spAbrirPainel();
 }
 });
+
   </script>
 </body>
 </html>
