@@ -172,7 +172,7 @@
     .spotify-launcher{position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid #1ed760;border-radius:999px;background:#101712;color:#fff;box-shadow:0 8px 30px #0009;font-weight:750;cursor:pointer}
     .spotify-mark{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#1ed760;color:#061108;font-size:16px;font-weight:900}
     .spotify-launcher-sub{font-size:.75rem;color:#b5c7ba;font-weight:500}
-    .spotify-panel{display:none;position:fixed;right:22px;bottom:22px;z-index:1201;width:min(430px,calc(100vw - 28px));max-height:min(760px,calc(100vh - 44px));overflow:auto;background:#121212;border:1px solid #333;border-radius:17px;padding:14px;color:#fff;box-shadow:0 18px 65px #000c}
+    .spotify-panel{display:none;position:fixed;right:22px;bottom:22px;z-index:1201;width:min(430px,calc(100vw - 28px));max-height:min(760px,calc(100vh - 44px));overflow:auto;background:rgba(18,18,18,.78);backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);border:1px solid rgba(255,255,255,.16);border-radius:17px;padding:14px;color:#fff;box-shadow:0 18px 65px #0009}
     .spotify-panel.open{display:block}
     .spotify-topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px;border-bottom:1px solid #303030}
     .spotify-brand{display:flex;align-items:center;gap:10px}.spotify-brand b,.spotify-brand small{display:block}.spotify-brand b{font-size:1.05rem}.spotify-brand small{color:#aaa;font-size:.72rem;margin-top:2px}
@@ -181,11 +181,17 @@
     .spotify-load{background:#1ed760!important;color:#07130b!important;border-color:#1ed760!important;font-weight:750!important}
     .spotify-search-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin:12px 0}.spotify-search-row input{grid-column:1/-1;width:100%;background:#242424;color:#fff;border:1px solid #444;border-radius:8px;padding:12px;font-size:.9rem}.spotify-search-row button{padding:9px 12px;border-radius:20px}
     .spotify-tabs{display:flex;justify-content:space-between;gap:8px;color:#aaa;font-size:.72rem;margin:8px 0}.spotify-tabs a{color:#1ed760;text-decoration:none;white-space:nowrap}
-    .spotify-results{display:grid;grid-template-columns:1fr;gap:7px;margin:10px 0;max-height:250px;overflow:auto}
+    .spotify-results{display:grid;grid-template-columns:1fr;gap:7px;margin:10px 0;max-height:250px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent;padding-right:4px}
     .spotify-result{display:flex;gap:11px;align-items:center;text-align:left;background:#202020;border:0;border-radius:8px;padding:8px;color:#fff;cursor:pointer;min-width:0;width:100%}.spotify-result:hover{background:#303030}.spotify-result img{width:48px;height:48px;object-fit:cover;border-radius:5px;background:#333;flex:none}.spotify-result span{min-width:0}.spotify-result b,.spotify-result small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spotify-result b{font-size:.84rem}.spotify-result small{color:#aaa;font-size:.72rem;margin-top:4px}
     .spotify-frame{display:none;margin-top:10px;border-radius:10px;overflow:hidden;background:#202020}.spotify-frame.show{display:block}.spotify-frame iframe{display:block;width:100%;height:152px;border:0}.spotify-bottom{display:flex;justify-content:space-between;align-items:center;color:#aaa;font-size:.7rem;margin-top:10px}.spotify-bottom button{font-size:.72rem;padding:6px 9px;border-radius:7px}
     @media(max-width:600px){.spotify-launcher{right:12px;bottom:12px}.spotify-panel{right:8px;bottom:8px;width:calc(100vw - 16px);max-height:calc(100vh - 16px)}.spotify-search-row{grid-template-columns:1fr 1fr}.spotify-search-row input{grid-column:1/-1}}
 
+    /* Rolagem discreta e translúcida */
+    *{scrollbar-width:thin;scrollbar-color:rgba(210,220,230,.24) transparent}
+    *::-webkit-scrollbar{width:8px;height:8px}
+    *::-webkit-scrollbar-track{background:transparent}
+    *::-webkit-scrollbar-thumb{background:rgba(210,220,230,.22);border-radius:20px;border:2px solid transparent;background-clip:padding-box}
+    *::-webkit-scrollbar-thumb:hover{background:rgba(210,220,230,.42);border:2px solid transparent;background-clip:padding-box}
     /* Rodapé discreto */
     .footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .btn-sq { border-radius: 6px; color: var(--text); }
@@ -246,6 +252,7 @@
         <div class="spotify-results" id="spotify-results"></div>
       </div>
       <div class="spotify-frame" id="spotify-frame" aria-live="polite"></div>
+      <p class="spotify-volume-note">O volume da música é controlado pelo próprio player do Spotify ou pelo dispositivo. O player incorporado não disponibiliza um controle de volume externo para esta página.</p>
       <div class="spotify-bottom"><span>Player oficial Spotify</span><button id="spotify-clear" type="button">Limpar reprodução</button></div>
     </section>
 
@@ -259,10 +266,11 @@
       <div class="search-box">
         <input id="search-input" type="search" placeholder="Ex.: X-Men, Loki, Homem-Aranha..." oninput="searchCatalog()">
         <button class="active" onclick="searchCatalog(true)">Pesquisar catálogo online</button>
+        <button onclick="openIO('api')" title="Configurar acesso ao catálogo TMDB">Conectar catálogo</button>
         <button onclick="openAddCustom()">Adicionar título</button>
       </div>
       <div id="search-results" class="search-results"></div>
-      <p class="pc-info">Pesquise os títulos cadastrados ou consulte o catálogo online do TMDB. Ao adicionar, escolha MCU ou outro universo. Produções fora do MCU ficam em uma seção separada; especiais e títulos secundários podem ser marcados como complementares.</p>
+      <p class="pc-info">A busca online consulta filmes e séries do catálogo TMDB (não apenas os títulos já cadastrados). Na primeira utilização, conecte uma chave gratuita do TMDB. Ao adicionar, escolha MCU ou outro universo; o título fica salvo nesta página.</p>
     </div>
 
     <div class="box controls-box">
@@ -837,7 +845,7 @@
         btns.append(bLd, bCl);
       } else if (mode === "api") {
         title.textContent = "Conectar catálogo TMDB";
-        desc.textContent = "Cole o API Read Access Token (recomendado) ou a chave API v3 da sua conta TMDB. O campo aceita os dois formatos.";
+        desc.textContent = "Para pesquisar qualquer filme ou série, conecte sua conta gratuita do TMDB. Crie uma chave em themoviedb.org/settings/api e cole aqui o API Read Access Token (recomendado) ou a chave API v3.";
         const inp = document.createElement("input");
         inp.type = "password";
         inp.className = "modal-input";
@@ -846,7 +854,7 @@
         inp.value = secretTmdbKey;
         body.appendChild(inp);
         const help = document.createElement("p"); help.className = "pc-info";
-        help.textContent = "O token/chave não está incluído nos arquivos enviados. Ele fica salvo somente neste navegador (localStorage).";
+        help.innerHTML = 'Obtenha a credencial em <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener" style="color:#58a6ff">TMDB · Configurações de API</a>. Ela não vem incluída no ZIP e fica salva somente neste navegador.';
         body.appendChild(help);
 
         const bTest = document.createElement("button");
@@ -882,33 +890,53 @@
     }
 
 
-    async function searchCatalog(runOnline=false) {
-      const q = document.getElementById("search-input").value.trim().toLowerCase();
-      const box = document.getElementById("search-results"); box.innerHTML = "";
-      if (!q) return;
-      const found = [...DB, ...customItems].filter(x => x.t.toLowerCase().includes(q) || (x.universe||"").toLowerCase().includes(q)).slice(0,12);
-      found.forEach(x => {
+    document.getElementById("search-input").addEventListener("keydown", e => { if(e.key === "Enter") searchCatalog(true); });
+    let onlineSearchPage = 1;
+    async function searchCatalog(runOnline=false, page=1) {
+      const input = document.getElementById("search-input");
+      const q = input.value.trim();
+      const box = document.getElementById("search-results");
+      if (!q) { box.innerHTML = '<div class="pc-info">Digite o nome de um filme ou série para pesquisar.</div>'; return; }
+      if (runOnline && !secretTmdbKey) {
+        box.innerHTML = '<div class="pc-info">Para pesquisar o catálogo completo, conecte o TMDB uma única vez. Depois disso, a busca online ficará disponível neste navegador.</div>';
+        openIO('api');
+        return;
+      }
+      if (runOnline) onlineSearchPage = page;
+      box.innerHTML = '';
+      const found = [...DB, ...customItems].filter(x => x.t.toLowerCase().includes(q.toLowerCase()) || (x.universe||"").toLowerCase().includes(q.toLowerCase())).slice(0,12);
+      if (!runOnline) found.forEach(x => {
         const row = document.createElement("div"); row.className="search-result";
         const info = document.createElement("div"); info.innerHTML = `<strong>${escapeHTML(x.t)}</strong><small>${escapeHTML(x.universe || (x.saga === "infinito" ? "MCU · Saga do Infinito" : "Multiverso / MCU"))} · ${escapeHTML(x.tp||"Produção")}</small>`;
         const btn=document.createElement("button"); btn.textContent="Abrir na lista"; btn.onclick=()=>{ sagaFilter="todas"; filterBy="todos"; render(); const el=[...document.querySelectorAll(".card")].find(c=>c.textContent.includes(x.t)); if(el){el.classList.add("open");el.scrollIntoView({behavior:"smooth",block:"center"});} };
         row.append(info,btn); box.appendChild(row);
       });
-      if (runOnline && secretTmdbKey) {
+      if (runOnline) {
+        const loading=document.createElement('div'); loading.className='pc-info'; loading.textContent='Consultando filmes e séries no TMDB…'; box.appendChild(loading);
         try {
-          const data = await tmdbFetch("search/multi", { language:"pt-BR", query:q, include_adult:"false" });
-          (data.results||[]).filter(r=>["movie","tv"].includes(r.media_type)).slice(0,10).forEach(r=>{
+          const data = await tmdbFetch("search/multi", { language:"pt-BR", query:q, include_adult:"false", page:String(page) });
+          box.innerHTML = '';
+          const results=(data.results||[]).filter(r=>["movie","tv"].includes(r.media_type));
+          results.forEach(r=>{
             const title=r.title||r.name||"Título sem nome";
-            if ([...DB,...customItems].some(x=>x.t.toLowerCase()===title.toLowerCase())) return;
             const row=document.createElement("div"); row.className="search-result";
-            const info=document.createElement("div"); info.innerHTML=`<strong>${escapeHTML(title)}</strong><small>${r.media_type==="tv"?"Série":"Filme"} · ${escapeHTML((r.release_date||r.first_air_date||"").slice(0,4))} · Resultado TMDB (confirme o universo ao adicionar)</small>`;
-            const btn=document.createElement("button"); btn.textContent="Adicionar"; btn.onclick=()=>addFromTMDB(r);
+            const info=document.createElement("div"); info.innerHTML=`<strong>${escapeHTML(title)}</strong><small>${r.media_type==="tv"?"Série":"Filme"} · ${escapeHTML((r.release_date||r.first_air_date||"").slice(0,4)||"Ano não informado")} · TMDB</small>`;
+            const already=[...DB,...customItems].some(x=>x.tmdb===r.id && x.media===r.media_type);
+            const btn=document.createElement("button"); btn.textContent=already?"Já cadastrado":"Adicionar"; btn.disabled=already; if(!already)btn.onclick=()=>addFromTMDB(r);
             row.append(info,btn); box.appendChild(row);
           });
-        } catch(e) { const note=document.createElement("div"); note.className="pc-info"; note.textContent="Não foi possível consultar o TMDB. Verifique sua chave e conexão."; box.appendChild(note); }
-      } else if(runOnline && !secretTmdbKey) {
-        const note=document.createElement("div"); note.className="pc-info"; note.textContent="A pesquisa online está pronta, mas falta uma credencial TMDB neste navegador. Abra a engrenagem no rodapé e cole seu API Read Access Token ou chave V3."; box.appendChild(note);
+          if(!results.length){const empty=document.createElement('p');empty.className='pc-info';empty.textContent='Nenhum filme ou série encontrado. Tente o título original ou outra grafia.';box.appendChild(empty);}
+          const pager=document.createElement('div');pager.className='search-box';pager.style.marginTop='8px';
+          const prev=document.createElement('button');prev.textContent='Página anterior';prev.disabled=page<=1;prev.onclick=()=>searchCatalog(true,page-1);
+          const next=document.createElement('button');next.textContent='Próxima página';next.disabled=page>=Math.min(data.total_pages||1,500);next.onclick=()=>searchCatalog(true,page+1);
+          const count=document.createElement('small');count.className='pc-info';count.textContent=`Página ${data.page||page} de ${Math.min(data.total_pages||1,500)} · ${data.total_results||0} resultados`;
+          pager.append(prev,next,count);box.appendChild(pager);
+        } catch(e) {
+          box.innerHTML=''; const note=document.createElement("div"); note.className="pc-info"; note.textContent="Falha ao consultar o TMDB: "+e.message+". Confira a credencial em ‘Conectar catálogo’ e teste a conexão."; box.appendChild(note);
+        }
+      } else if (!found.length) {
+        box.innerHTML='<div class="pc-info">Nenhum resultado cadastrado localmente. Clique em “Pesquisar catálogo online” para buscar no catálogo completo do TMDB.</div>';
       }
-      if (!found.length && !runOnline) box.innerHTML='<div class="pc-info">Nenhum resultado local. Clique em Pesquisar para consultar o TMDB (com chave configurada) ou use “Adicionar título”.</div>';
     }
     function addFromTMDB(r){
       const title=r.title||r.name||"Título Marvel";
