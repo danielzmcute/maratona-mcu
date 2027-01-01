@@ -210,6 +210,43 @@
     textarea { height: 100px; }
     .m-btns { display: flex; justify-content: flex-end; gap: 8px; }
     .btn-save { background: var(--green); color: #fff; border: none; border-radius: 6px; font-weight: bold; }
+
+    /* Refinamento visual Spotify: layout sem overflow e painel responsivo */
+    .spotify-panel{width:min(390px,calc(100vw - 28px));max-height:min(720px,calc(100dvh - 28px));overflow:hidden;display:none;flex-direction:column;gap:0;padding:16px;background:rgba(12,16,14,.82);border:1px solid rgba(255,255,255,.16);border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.62);}
+    .spotify-panel.open{display:flex}
+    .spotify-topbar{flex:0 0 auto;padding-bottom:12px}
+    .spotify-brand{flex:1;min-width:0}.spotify-brand small{white-space:normal;line-height:1.35}
+    .spotify-auth-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+    .spotify-status{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}
+    #spotify-library{min-height:0;display:flex;flex-direction:column;flex:1}
+    #spotify-library[hidden]{display:none}
+    .spotify-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:8px 0}
+    .spotify-search-row input{grid-column:1/-1;min-width:0;width:100%;}
+    .spotify-search-row button{min-width:0;white-space:normal;padding:9px 10px}
+    .spotify-tabs{align-items:center;flex-wrap:wrap;line-height:1.4}
+    .spotify-results{min-height:0;max-height:230px;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:4px 5px 4px 0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.24) transparent}
+    .spotify-result{min-width:0;max-width:100%;overflow:hidden}.spotify-result span{flex:1;min-width:0;overflow:hidden}.spotify-result img{width:48px;height:48px}
+    .spotify-frame{flex:0 0 auto;width:100%;max-width:100%;overflow:hidden;margin-top:10px}.spotify-frame iframe{width:100%;height:152px}
+    .spotify-bottom{flex:0 0 auto;flex-wrap:wrap;margin-top:10px}.spotify-bottom span{min-width:0}
+    .spotify-panel button{max-width:100%}
+    @media(max-width:520px){.spotify-panel{right:8px;bottom:8px;width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:13px;border-radius:18px}.spotify-search-row{grid-template-columns:1fr 1fr}.spotify-search-row input{grid-column:1/-1}.spotify-results{max-height:26dvh}.spotify-bottom{font-size:.68rem}}
+
+    /* Ficha de título em tela ampliada */
+    .title-modal-bg{display:none;position:fixed;inset:0;z-index:1500;background:rgba(2,5,9,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:clamp(10px,3vw,28px);overflow-y:auto;align-items:center;justify-content:center}
+    .title-modal-bg.show{display:flex}
+    .title-modal{position:relative;width:min(900px,100%);max-height:min(92dvh,900px);overflow:auto;background:#10161e;border:1px solid rgba(255,255,255,.14);border-radius:22px;box-shadow:0 28px 100px #000b;scrollbar-width:thin;scrollbar-color:#46515f transparent}
+    .title-modal-hero{position:relative;min-height:230px;background:#080b10 center 28%/cover no-repeat;display:flex;align-items:end;padding:24px;isolation:isolate}
+    .title-modal-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#10161e 0%,rgba(16,22,30,.45) 60%,rgba(0,0,0,.15) 100%);z-index:-1}
+    .title-modal-close{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.62);color:white;border-color:#ffffff35;font-size:1.35rem;z-index:2}
+    .title-modal-heading{max-width:720px}.title-modal-heading h2{margin:0 0 8px;border:0;padding:0;color:white;font-size:clamp(1.35rem,4vw,2rem)}
+    .title-modal-meta{display:flex;flex-wrap:wrap;gap:7px}.title-modal-body{display:grid;grid-template-columns:170px minmax(0,1fr);gap:22px;padding:22px}
+    .title-modal-poster{width:100%;border-radius:12px;object-fit:cover;aspect-ratio:2/3;background:#202833;border:1px solid #ffffff20}
+    .title-modal-copy{min-width:0}.title-modal-copy h3{font-size:.95rem;color:#e6edf3;margin:0 0 8px}.title-modal-copy p{color:#c0cad5;line-height:1.65;font-size:.92rem;margin-bottom:16px;white-space:pre-wrap}
+    .title-modal-actions{display:flex;flex-wrap:wrap;gap:12px 22px;padding:14px;background:rgba(255,255,255,.045);border:1px solid #ffffff12;border-radius:13px}
+    .title-modal-actions label{display:flex;align-items:center;gap:9px;font-size:.88rem;color:#f0f4f8}.title-modal-actions input{width:19px;height:19px;accent-color:#1ed760}
+    .title-modal-foot{padding:0 22px 22px;color:#93a0ad;font-size:.78rem;line-height:1.5}
+    .card .head{cursor:pointer}
+    @media(max-width:620px){.title-modal-bg{padding:8px;align-items:flex-start}.title-modal{max-height:calc(100dvh - 16px);border-radius:17px}.title-modal-hero{min-height:190px;padding:17px}.title-modal-body{grid-template-columns:92px minmax(0,1fr);gap:14px;padding:15px}.title-modal-poster{width:92px}.title-modal-copy p{font-size:.84rem}.title-modal-actions{gap:12px;flex-direction:column}.title-modal-foot{padding:0 15px 16px}}
   </style>
 </head>
 <body>
@@ -267,10 +304,9 @@
         <input id="search-input" type="search" placeholder="Ex.: X-Men, Loki, Homem-Aranha..." oninput="searchCatalog()">
         <button class="active" onclick="searchCatalog(true)">Pesquisar catálogo online</button>
         <button onclick="openIO('api')" title="Configurar acesso ao catálogo TMDB">Conectar catálogo</button>
-        <button onclick="openAddCustom()">Adicionar título</button>
       </div>
       <div id="search-results" class="search-results"></div>
-      <p class="pc-info">A busca online consulta filmes e séries do catálogo TMDB. Ao adicionar, escolha a seção correta: MCU, Sony, X-Men/Fox, Quarteto Fantástico ou outro universo Marvel. Produções fora do MCU ficam em listas independentes e não alteram a sequência dos Vingadores.</p>
+      <p class="pc-info">A busca consulta filmes e séries no TMDB. A organização por universo é identificada automaticamente; produções fora do MCU ficam em listas independentes.</p>
     </div>
 
     <div class="box controls-box">
@@ -303,6 +339,14 @@
     <div id="footer-root"></div>
   </div>
   <div id="modal-root"></div>
+  <div class="title-modal-bg" id="title-modal-bg" onclick="if(event.target===this)closeTitleModal()" role="dialog" aria-modal="true" aria-label="Detalhes da produção">
+    <article class="title-modal">
+      <button class="title-modal-close" type="button" onclick="closeTitleModal()" aria-label="Fechar">×</button>
+      <div class="title-modal-hero" id="title-modal-hero"><div class="title-modal-heading"><h2 id="title-modal-name"></h2><div class="title-modal-meta" id="title-modal-meta"></div></div></div>
+      <div class="title-modal-body"><img class="title-modal-poster" id="title-modal-poster" alt="Pôster da produção"><div class="title-modal-copy"><h3>Sinopse</h3><p id="title-modal-overview"></p><div class="title-modal-actions" id="title-modal-actions"></div></div></div>
+      <div class="title-modal-foot" id="title-modal-foot"></div>
+    </article>
+  </div>
 
   <script>
     document.getElementById("footer-root").innerHTML = `
@@ -545,6 +589,7 @@
     }
 
     async function fetchPosterForItem(item) {
+      if (item.poster) { posterCache[item.id]=item.poster; return item.poster; }
       if (posterCache[item.id]) return posterCache[item.id];
 
       if (secretTmdbKey && item.tmdb) {
@@ -680,7 +725,7 @@
 
       const head = document.createElement("div");
       head.className = "head";
-      head.onclick = () => toggleOpen(x.id);
+      head.onclick = () => openTitleModal(x.id);
 
       const left = document.createElement("div");
       left.className = "left";
@@ -778,10 +823,29 @@
       render();
     }
 
-    function toggleOpen(id) {
-      openSet[id] = !openSet[id];
-      render();
+    function toggleOpen(id) { openTitleModal(id); }
+    function openTitleModal(id) {
+      const item=[...DB,...customItems].find(x=>x.id===id); if(!item)return;
+      const progress=state[id]||{film:false,post:false};
+      const bg=document.getElementById("title-modal-bg"),hero=document.getElementById("title-modal-hero");
+      document.getElementById("title-modal-name").textContent=item.t;
+      document.getElementById("title-modal-overview").textContent=item.s||"Sinopse não disponível.";
+      document.getElementById("title-modal-meta").innerHTML="";
+      [item.universe||(item.saga==="infinito"?"MCU":"Marvel"),item.tp||"Produção",(item.ep||"")].filter(Boolean).forEach(v=>{const b=document.createElement("span");b.className="badge";b.textContent=v;document.getElementById("title-modal-meta").appendChild(b);});
+      const poster=posterCache[id]||item.poster||"";
+      const img=document.getElementById("title-modal-poster");img.src=poster||"";img.style.visibility=poster?"visible":"hidden";
+      hero.style.backgroundImage=(item.backdrop||poster)?`url("${item.backdrop||poster}")`:"none";
+      const actions=document.getElementById("title-modal-actions");actions.innerHTML="";
+      const addCheck=(field,label,disabled=false)=>{const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!!progress[field];c.disabled=disabled;c.addEventListener("change",()=>{state[id]=state[id]||{film:false,post:false};state[id][field]=c.checked;localStorage.setItem("mcuFullSagaV8",JSON.stringify(state));render();});l.append(c,document.createTextNode(label));actions.appendChild(l);};
+      addCheck("film","Já assisti a esta produção");
+      if(item.pc && Number.isFinite(item.pc.count)) addCheck("post","Já assisti às cenas pós-créditos",item.pc.count===0);
+      else {const note=document.createElement("span");note.style.cssText="color:#9aa7b5;font-size:.82rem";note.textContent="Cenas pós-créditos: informação ainda não disponível para este título.";actions.appendChild(note);}
+      document.getElementById("title-modal-foot").textContent=item.cx||"Produção Marvel.";
+      bg.classList.add("show");document.body.style.overflow="hidden";
+      if(!poster && item.tmdb){loadTMDBDetails(item).then(detail=>{if(!detail)return;const p=detail.poster_path?`https://image.tmdb.org/t/p/w500${detail.poster_path}`:"";if(p){item.poster=p;posterCache[id]=p;localStorage.setItem("mcuDoomPostersV2",JSON.stringify(posterCache));img.src=p;img.style.visibility="visible";hero.style.backgroundImage=`url("${p}")`;}});}
     }
+    function closeTitleModal(){document.getElementById("title-modal-bg").classList.remove("show");document.body.style.overflow="";}
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTitleModal();});
 
     function resetAll() {
       if (confirm("Zerar todo o progresso?")) {
@@ -922,7 +986,7 @@
             const row=document.createElement("div"); row.className="search-result";
             const info=document.createElement("div"); info.innerHTML=`<strong>${escapeHTML(title)}</strong><small>${r.media_type==="tv"?"Série":"Filme"} · ${escapeHTML((r.release_date||r.first_air_date||"").slice(0,4)||"Ano não informado")} · TMDB</small>`;
             const already=[...DB,...customItems].some(x=>x.tmdb===r.id && x.media===r.media_type);
-            const btn=document.createElement("button"); btn.textContent=already?"Já cadastrado":"Adicionar"; btn.disabled=already; if(!already)btn.onclick=()=>addFromTMDB(r);
+            const btn=document.createElement("button"); btn.textContent=already?"Já cadastrado":"Adicionar"; btn.disabled=already; if(!already)btn.onclick=()=>addFromTMDB(r,btn);
             row.append(info,btn); box.appendChild(row);
           });
           if(!results.length){const empty=document.createElement('p');empty.className='pc-info';empty.textContent='Nenhum filme ou série encontrado. Tente o título original ou outra grafia.';box.appendChild(empty);}
@@ -938,37 +1002,51 @@
         box.innerHTML='<div class="pc-info">Nenhum resultado cadastrado localmente. Clique em “Pesquisar catálogo online” para buscar no catálogo completo do TMDB.</div>';
       }
     }
-    function addFromTMDB(r){
-      const title=r.title||r.name||"Título Marvel";
-      const id="tmdb_"+r.media_type+"_"+r.id;
-      if(customItems.some(x=>x.id===id) || DB.some(x=>x.tmdb===r.id && x.media===r.media_type)) { alert("Esse título já está cadastrado."); return; }
-      const kind=r.media_type==="tv"?"Série":"Filme";
-      const year=(r.release_date||r.first_air_date||"").slice(0,4)||"Ano não informado";
-      // Só classifica automaticamente como MCU quando o ID TMDB já consta na lista principal.
-      const knownMCU=DB.some(x=>x.tmdb===r.id && x.media===r.media_type && (x.saga==="infinito"||x.saga==="doomsday"));
-      let universe;
-      if(knownMCU){ universe="MCU"; }
-      else {
-        const choice=prompt("Em qual seção deseja guardar esta produção?\n\nDigite: MCU, Sony, X-Men/Fox, Quarteto Fantástico ou Outro universo.\n\nExemplo: Homem-Aranha (2002) → Sony.", "Outro universo");
-        if(choice===null)return;
-        const normalized=choice.trim().toLowerCase();
-        if(["mcu","sony","x-men","x-men/fox","fox","quarteto fantástico","quarteto fantastico"].includes(normalized)){
-          universe=normalized==="fox"||normalized==="x-men"?"X-Men / Fox":normalized==="quarteto fantastico"?"Quarteto Fantástico":normalized==="mcu"?"MCU":choice.trim();
-        } else universe=choice.trim()||"Outros universos Marvel";
-      }
-      const chronology=prompt("Ano/posição cronológica (pode deixar o ano de lançamento sugerido):",year)||year;
-      const isMCU=universe.toLowerCase()==="mcu";
-      const priority=isMCU ? (prompt("Importância no MCU: Principal ou Complementar?", "Principal")||"Principal") : "Universo separado";
-      const pcRaw=prompt("Quantidade de cenas pós-créditos? Deixe vazio se ainda não souber:","");
-      const pcCount=pcRaw===null||pcRaw.trim()===""?null:Math.max(0,parseInt(pcRaw,10)||0);
-      const where=pcCount===null?[]:(prompt("Indique Durante e/ou Após os créditos:","")||"").split(",").map(v=>v.trim()).filter(Boolean);
-      const date=(r.release_date||r.first_air_date||"9999-01-01");
-      const releaseSort=Number(date.slice(0,4))*10000+Number(date.slice(5,7)||0)*100+Number(date.slice(8,10)||0);
-      customItems.push({id,t:title,saga:"custom",universe,priority,releaseSort,tp:kind,f:isMCU?(priority.toLowerCase().includes("complement")?"MCU · Complementares":"MCU · Adicionados"):"Universo · "+universe,l:10000+customItems.length,c:10000+customItems.length,ep:chronology,s:r.overview||"Sinopse não disponível.",cx:isMCU?"Produção adicionada à seção do MCU.":"Produção Marvel adicionada à seção independente "+universe+".",tmdb:r.id,media:r.media_type,pc:pcCount===null?null:{count:pcCount,where}});
-      localStorage.setItem("mcuCustomTitlesV1",JSON.stringify(customItems));
-      sagaFilter="todas";filterBy="todos";render();searchCatalog();
-      alert(isMCU?"Título adicionado à seção MCU!":"Título adicionado à seção "+universe+"!");
+    async function loadTMDBDetails(item){
+      if(!item.tmdb||!item.media)return null;
+      try{return await tmdbFetch(`${item.media}/${item.tmdb}`,{language:"pt-BR"});}catch(e){return null;}
     }
+    function classifyMarvelTitle(r,detail){
+      const companies=(detail?.production_companies||[]).map(c=>`${c.id} ${c.name||""}`.toLowerCase()).join(" | ");
+      const networks=(detail?.networks||[]).map(c=>(c.name||"").toLowerCase()).join(" | ");
+      const title=(r.title||r.name||"").toLowerCase();
+      const text=[title,companies,networks,(detail?.overview||"").toLowerCase()].join(" ");
+      const known=DB.find(x=>x.tmdb===r.id&&x.media===r.media_type);
+      if(known)return {universe:"MCU",saga:known.saga,priority:"Principal",f:known.f};
+      const marvelStudios=/\b420\b|marvel studios/.test(companies);
+      const spider=/spider.?man|homem.?aranha|venom|morbius|kraven/.test(text);
+      const fantastic=/fantastic four|quarteto fantastico|quarteto fantástico/.test(text);
+      const xmen=/x-men|x men|wolverine|deadpool|logan/.test(text);
+      const fox=/\b25\b|20th century fox|20th century studios|\b711\b/.test(companies);
+      const sony=/\b5\b|\b34\b|columbia pictures|sony pictures/.test(companies);
+      if(marvelStudios)return {universe:"MCU",saga:"doomsday",priority:(/legends|assembled|i am groot|whih|team thor|one.?shot/.test(title)||r.media_type==="tv"&&/documentary/.test((detail?.genres||[]).map(g=>g.name).join(" ").toLowerCase()))?"Complementar":"Principal",f:"MCU · Adicionados"};
+      if(spider&&sony)return {universe:"Sony · Homem-Aranha",saga:"custom",priority:"Universo separado",f:"Sony · Homem-Aranha"};
+      if((xmen||fantastic)&&fox)return {universe:fantastic?"Quarteto Fantástico":"X-Men / Fox",saga:"custom",priority:"Universo separado",f:fantastic?"Quarteto Fantástico":"X-Men / Fox"};
+      if(spider)return {universe:"Sony · Homem-Aranha",saga:"custom",priority:"Universo separado",f:"Sony · Homem-Aranha"};
+      if(xmen)return {universe:"X-Men / Fox",saga:"custom",priority:"Universo separado",f:"X-Men / Fox"};
+      if(fantastic)return {universe:"Quarteto Fantástico",saga:"custom",priority:"Universo separado",f:"Quarteto Fantástico"};
+      if(/marvel|blade|punisher|justice|ghost rider|demolidor|daredevil|elektra|man-thing|nick fury/.test(text))return {universe:"Outros universos Marvel",saga:"custom",priority:"Universo separado",f:"Outros universos Marvel"};
+      return null;
+    }
+    async function addFromTMDB(r,btn=null){
+      const id="tmdb_"+r.media_type+"_"+r.id;
+      if(customItems.some(x=>x.id===id)||DB.some(x=>x.tmdb===r.id&&x.media===r.media_type)){alert("Esse título já está cadastrado.");return;}
+      if(btn){btn.disabled=true;btn.textContent="Identificando…";}
+      try{
+        const detail=await tmdbFetch(`${r.media_type}/${r.id}`,{language:"pt-BR"});
+        const classification=classifyMarvelTitle(r,detail);
+        if(!classification){alert("Não consegui confirmar que esta produção pertence à Marvel. Ela não foi adicionada para evitar títulos de outras franquias.");if(btn){btn.disabled=false;btn.textContent="Adicionar";}return;}
+        const date=r.release_date||r.first_air_date||detail.release_date||detail.first_air_date||"9999-01-01";
+        const releaseSort=Number(date.slice(0,4))*10000+Number(date.slice(5,7)||0)*100+Number(date.slice(8,10)||0);
+        const poster=detail.poster_path?`https://image.tmdb.org/t/p/w500${detail.poster_path}`:r.poster_path?`https://image.tmdb.org/t/p/w500${r.poster_path}`:"";
+        const isMCU=classification.universe==="MCU";
+        const item={id,t:r.title||r.name||"Título Marvel",saga:classification.saga,universe:classification.universe,priority:classification.priority,releaseSort,tp:r.media_type==="tv"?"Série":"Filme",f:isMCU&&classification.priority==="Complementar"?"MCU · Complementares":classification.f, l:10000+customItems.length,c:10000+customItems.length,ep:date.slice(0,4)||"Ano não informado",s:detail.overview||r.overview||"Sinopse não disponível.",cx:isMCU?"Produção identificada como parte do MCU.":"Produção Marvel organizada em universo independente.",tmdb:r.id,media:r.media_type,poster,backdrop:detail.backdrop_path?`https://image.tmdb.org/t/p/w1280${detail.backdrop_path}`:"",pc:null};
+        customItems.push(item);localStorage.setItem("mcuCustomTitlesV1",JSON.stringify(customItems));
+        sagaFilter="todas";filterBy="todos";render();searchCatalog();
+        openTitleModal(id);
+      }catch(e){alert("Não foi possível obter os detalhes deste título no TMDB: "+e.message);if(btn){btn.disabled=false;btn.textContent="Adicionar";}}
+    }
+    function openAddCustom(){alert("Para manter a organização automática e os dados corretos, adicione títulos pela pesquisa do catálogo TMDB.");}
     function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
     function openAddCustom(){
       const name=prompt("Nome do filme ou série Marvel:"); if(!name || !name.trim()) return;
