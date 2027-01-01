@@ -213,7 +213,7 @@
     .btn-save { background: var(--green); color: #fff; border: none; border-radius: 6px; font-weight: bold; }
 
     /* Refinamento visual Spotify: layout sem overflow e painel responsivo */
-    .spotify-panel{width:min(390px,calc(100vw - 28px));max-height:min(720px,calc(100dvh - 28px));overflow:hidden;display:none;flex-direction:column;gap:0;padding:16px;background:rgba(12,16,14,.82);border:1px solid rgba(255,255,255,.16);border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.62);}
+    .spotify-panel{width:min(460px,calc(100vw - 28px));max-height:min(820px,calc(100dvh - 28px));overflow:hidden;display:none;flex-direction:column;gap:0;padding:16px;background:rgba(12,16,14,.82);border:1px solid rgba(255,255,255,.16);border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.62);}
     .spotify-panel.open{display:flex}
     .spotify-topbar{flex:0 0 auto;padding-bottom:12px}
     .spotify-brand{flex:1;min-width:0}.spotify-brand small{white-space:normal;line-height:1.35}
@@ -225,26 +225,26 @@
     .spotify-search-row input{grid-column:1/-1;min-width:0;width:100%;}
     .spotify-search-row button{min-width:0;white-space:normal;padding:9px 10px}
     .spotify-tabs{align-items:center;flex-wrap:wrap;line-height:1.4}
-    .spotify-results{min-height:0;max-height:230px;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:4px 5px 4px 0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.24) transparent}
-    .spotify-result{min-width:0;max-width:100%;overflow:hidden}.spotify-result span{flex:1;min-width:0;overflow:hidden}.spotify-result img{width:48px;height:48px}
+    .spotify-results{min-height:180px;max-height:min(48dvh,440px);flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:4px 5px 4px 0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.24) transparent}
+    .spotify-result{min-height:76px;min-width:0;max-width:100%;overflow:hidden;padding:12px;gap:13px}.spotify-result span{flex:1;min-width:0;overflow:hidden}.spotify-result img{width:60px;height:60px}.spotify-result b{font-size:.92rem;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}.spotify-result small{font-size:.78rem;white-space:normal;line-height:1.3;display:block;max-height:2.6em}
     .spotify-frame{flex:0 0 auto;width:100%;max-width:100%;overflow:hidden;margin-top:10px}.spotify-frame iframe{width:100%;height:152px}
     .spotify-bottom{flex:0 0 auto;flex-wrap:wrap;margin-top:10px}.spotify-bottom span{min-width:0}
     .spotify-panel button{max-width:100%}
-    @media(max-width:520px){.spotify-panel{right:8px;bottom:8px;width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:13px;border-radius:18px}.spotify-search-row{grid-template-columns:1fr 1fr}.spotify-search-row input{grid-column:1/-1}.spotify-results{max-height:26dvh}.spotify-bottom{font-size:.68rem}}
+    @media(max-width:520px){.spotify-panel{right:8px;bottom:8px;width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:13px;border-radius:18px}.spotify-search-row{grid-template-columns:1fr 1fr}.spotify-search-row input{grid-column:1/-1}.spotify-results{min-height:160px;max-height:42dvh}.spotify-bottom{font-size:.68rem}}
 
     /* Ficha de título em tela ampliada */
     .title-modal-bg{display:none;position:fixed;inset:0;z-index:1500;background:rgba(2,5,9,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:clamp(10px,3vw,28px);overflow-y:auto;align-items:center;justify-content:center}
     .title-modal-bg.show{display:flex}
     .title-modal{position:relative;width:min(900px,100%);max-height:min(92dvh,900px);overflow:auto;background:#10161e;border:1px solid rgba(255,255,255,.14);border-radius:22px;box-shadow:0 28px 100px #000b;scrollbar-width:thin;scrollbar-color:#46515f transparent}
     .title-modal-hero{position:relative;min-height:270px;overflow:hidden;background:#080b10 center 28%/cover no-repeat;display:flex;align-items:end;padding:24px;isolation:isolate}
-    .title-modal-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#10161e 0%,rgba(16,22,30,.58) 58%,rgba(0,0,0,.35) 100%);z-index:1;pointer-events:none}.title-modal-hero .title-modal-heading{position:relative;z-index:2}.title-trailer-bg{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;z-index:0;pointer-events:none}.title-modal-hero.has-trailer{background-image:none!important}
+    .title-modal-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,12,18,.96) 0%,rgba(8,12,18,.58) 58%,rgba(0,0,0,.20) 100%);z-index:1;pointer-events:none}.title-modal-hero .title-modal-heading{position:relative;z-index:2}.title-trailer-bg{position:absolute;left:50%;top:50%;width:177.78%;height:177.78%;transform:translate(-50%,-50%);border:0;z-index:0;pointer-events:none}.title-modal-hero.has-trailer{background-image:none!important}
     .title-modal-close{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.62);color:white;border-color:#ffffff35;font-size:1.35rem;z-index:2}
     .title-modal-heading{max-width:720px}.title-modal-heading h2{margin:0 0 8px;border:0;padding:0;color:white;font-size:clamp(1.35rem,4vw,2rem)}
     .title-modal-meta{display:flex;flex-wrap:wrap;gap:7px}.title-modal-body{display:grid;grid-template-columns:170px minmax(0,1fr);gap:22px;padding:22px}
     .title-modal-poster{width:100%;border-radius:12px;object-fit:cover;aspect-ratio:2/3;background:#202833;border:1px solid #ffffff20}
     .title-modal-copy{min-width:0}.title-modal-copy h3{font-size:.95rem;color:#e6edf3;margin:0 0 8px}.title-modal-copy p{color:#c0cad5;line-height:1.65;font-size:.92rem;margin-bottom:16px;white-space:pre-wrap}
     .title-modal-actions{display:flex;flex-wrap:wrap;gap:12px 22px;padding:14px;background:rgba(255,255,255,.045);border:1px solid #ffffff12;border-radius:13px}
-    .title-modal-delete{margin:0 22px 20px;padding:10px 14px;border:1px solid rgba(248,81,73,.45);border-radius:10px;background:rgba(248,81,73,.12);color:#ff938d;font-weight:650;cursor:pointer}.title-modal-delete:hover{background:rgba(248,81,73,.22)}.title-modal-actions label{display:flex;align-items:center;gap:9px;font-size:.88rem;color:#f0f4f8}.title-modal-actions input{width:19px;height:19px;accent-color:#1ed760}
+    .title-modal-delete{margin:8px 0 0;padding:10px 14px;border:1px solid rgba(248,81,73,.45);border-radius:10px;background:rgba(248,81,73,.12);color:#ff938d;font-weight:650;cursor:pointer}.title-modal-delete:hover{background:rgba(248,81,73,.22)}.title-modal-actions label{display:flex;align-items:center;gap:9px;font-size:.88rem;color:#f0f4f8}.title-modal-actions input{width:19px;height:19px;accent-color:#1ed760}
     .title-modal-foot{padding:0 22px 22px;color:#93a0ad;font-size:.78rem;line-height:1.5}
     .card .head{cursor:pointer}
     @media(max-width:620px){.title-modal-bg{padding:8px;align-items:flex-start}.title-modal{max-height:calc(100dvh - 16px);border-radius:17px}.title-modal-hero{min-height:190px;padding:17px}.title-modal-body{grid-template-columns:92px minmax(0,1fr);gap:14px;padding:15px}.title-modal-poster{width:92px}.title-modal-copy p{font-size:.84rem}.title-modal-actions{gap:12px;flex-direction:column}.title-modal-foot{padding:0 15px 16px}}
@@ -345,7 +345,7 @@
       <button class="title-modal-close" type="button" onclick="closeTitleModal()" aria-label="Fechar">×</button>
       <div class="title-modal-hero" id="title-modal-hero"><div class="title-modal-heading"><h2 id="title-modal-name"></h2><div class="title-modal-meta" id="title-modal-meta"></div></div></div>
       <div class="title-modal-body"><img class="title-modal-poster" id="title-modal-poster" alt="Pôster da produção"><div class="title-modal-copy"><h3>Sinopse</h3><p id="title-modal-overview"></p><div class="title-modal-actions" id="title-modal-actions"></div></div></div>
-      <div class="title-modal-foot" id="title-modal-foot"></div><button class="title-modal-delete" id="title-modal-delete" type="button" hidden>Remover da minha lista</button>
+      <div class="title-modal-foot" id="title-modal-foot"></div>
     </article>
   </div>
 
@@ -860,12 +860,12 @@
       const poster=posterCache[id]||item.poster||"";
       const img=document.getElementById("title-modal-poster");img.src=poster||"";img.style.visibility=poster?"visible":"hidden";
       hero.querySelectorAll(".title-trailer-bg").forEach(el=>el.remove());hero.classList.remove("has-trailer");hero.style.backgroundImage=(item.backdrop||poster)?`url("${item.backdrop||poster}")`:"none";
-      const deleteBtn=document.getElementById("title-modal-delete");deleteBtn.hidden=!customItems.some(x=>x.id===id);deleteBtn.onclick=()=>removeCustomTitle(id);
       const actions=document.getElementById("title-modal-actions");actions.innerHTML="";
       const addCheck=(field,label,disabled=false)=>{const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!!progress[field];c.disabled=disabled;c.addEventListener("change",()=>{state[id]=state[id]||{film:false,post:false};state[id][field]=c.checked;localStorage.setItem("mcuFullSagaV8",JSON.stringify(state));render();});l.append(c,document.createTextNode(label));actions.appendChild(l);};
       addCheck("film","Já assisti a esta produção");
       if(item.pc && Number.isFinite(item.pc.count)) addCheck("post","Já assisti às cenas pós-créditos",item.pc.count===0);
       else {const note=document.createElement("span");note.style.cssText="color:#9aa7b5;font-size:.82rem";note.textContent="Cenas pós-créditos: informação ainda não disponível para este título.";actions.appendChild(note);}
+      if(customItems.some(x=>x.id===id)){const remove=document.createElement("button");remove.type="button";remove.className="title-modal-delete";remove.textContent="Remover da minha lista";remove.addEventListener("click",()=>removeCustomTitle(id));actions.appendChild(remove);}
       document.getElementById("title-modal-foot").textContent=item.cx||"Produção Marvel.";
       bg.classList.add("show");document.body.style.overflow="hidden";loadTitleTrailer(item,hero);
       if(!poster && item.tmdb){loadTMDBDetails(item).then(detail=>{if(!detail)return;const p=detail.poster_path?`https://image.tmdb.org/t/p/w500${detail.poster_path}`:"";if(p){item.poster=p;posterCache[id]=p;localStorage.setItem("mcuDoomPostersV2",JSON.stringify(posterCache));img.src=p;img.style.visibility="visible";hero.style.backgroundImage=`url("${p}")`;}});}
