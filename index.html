@@ -168,25 +168,23 @@
     @media(max-width:600px){.controls-box .ctrl-row{grid-template-columns:1fr;gap:6px}.audio-controls{grid-template-columns:1fr}.audio-controls audio{grid-column:auto}}
 
 
-    /* Spotify: player incorporado */
-    .spotify-panel{background:linear-gradient(135deg,rgba(18,30,25,.97),rgba(10,16,18,.97));border:1px solid rgba(30,215,96,.55);border-radius:14px;padding:16px;margin:0 0 18px;box-shadow:0 8px 28px rgba(0,0,0,.24)}
-    .spotify-panel .audio-head strong{color:#1ed760}
-    .spotify-form{display:grid;grid-template-columns:minmax(180px,1fr) auto auto;gap:9px;align-items:center}
-    .spotify-form input{min-width:0;width:100%;background:#080d0b;color:var(--text);border:1px solid #286342;border-radius:8px;padding:11px 12px;font-size:.9rem}
-    .spotify-form button{border-radius:8px;padding:10px 14px}
-    .spotify-form .spotify-load{background:#1ed760;color:#07130b;border-color:#1ed760;font-weight:750}
-    .spotify-frame{display:none;margin-top:13px;border-radius:12px;overflow:hidden;background:#101712;min-height:152px}
-    .spotify-frame.show{display:block}
-    .spotify-frame iframe{display:block;width:100%;height:352px;border:0}
-    .spotify-note{color:#9fb5a6;font-size:.78rem;line-height:1.5;margin-top:9px}
-    .spotify-auth-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:10px 0}
-    .spotify-search-row{display:grid;grid-template-columns:minmax(180px,1fr) auto auto;gap:9px;margin:12px 0}
-    .spotify-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px;margin-top:10px}
-    .spotify-result{display:flex;gap:10px;align-items:center;text-align:left;background:#111b16;border:1px solid #28583b;border-radius:10px;padding:9px;color:var(--text);cursor:pointer;min-width:0}
-    .spotify-result img{width:54px;height:54px;object-fit:cover;border-radius:6px;background:#26352c;flex:none}
-    .spotify-result span{min-width:0}.spotify-result b,.spotify-result small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spotify-result small{color:#a7b9ad;margin-top:4px}
-    .spotify-status{font-size:.82rem;color:#b9c9be;margin:8px 0}.spotify-actions{display:flex;gap:8px;flex-wrap:wrap}
-    @media(max-width:680px){.spotify-form,.spotify-search-row{grid-template-columns:1fr 1fr}.spotify-form input,.spotify-search-row input{grid-column:1/-1}.spotify-form button,.spotify-search-row button{width:100%}.spotify-frame iframe{height:352px}}
+    /* Spotify flutuante, compacto e minimizável */
+    .spotify-launcher{position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid #1ed760;border-radius:999px;background:#101712;color:#fff;box-shadow:0 8px 30px #0009;font-weight:750;cursor:pointer}
+    .spotify-mark{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#1ed760;color:#061108;font-size:16px;font-weight:900}
+    .spotify-launcher-sub{font-size:.75rem;color:#b5c7ba;font-weight:500}
+    .spotify-panel{display:none;position:fixed;right:22px;bottom:22px;z-index:1201;width:min(430px,calc(100vw - 28px));max-height:min(760px,calc(100vh - 44px));overflow:auto;background:#121212;border:1px solid #333;border-radius:17px;padding:14px;color:#fff;box-shadow:0 18px 65px #000c}
+    .spotify-panel.open{display:block}
+    .spotify-topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px;border-bottom:1px solid #303030}
+    .spotify-brand{display:flex;align-items:center;gap:10px}.spotify-brand b,.spotify-brand small{display:block}.spotify-brand b{font-size:1.05rem}.spotify-brand small{color:#aaa;font-size:.72rem;margin-top:2px}
+    .spotify-window-actions{display:flex;gap:6px}.spotify-window-actions button{width:32px;height:30px;border:0;border-radius:7px;background:#282828;color:#fff;font-size:1.2rem;cursor:pointer}
+    .spotify-auth-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.spotify-status{font-size:.76rem;color:#b3b3b3;flex:1;min-width:150px}
+    .spotify-load{background:#1ed760!important;color:#07130b!important;border-color:#1ed760!important;font-weight:750!important}
+    .spotify-search-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin:12px 0}.spotify-search-row input{grid-column:1/-1;width:100%;background:#242424;color:#fff;border:1px solid #444;border-radius:8px;padding:12px;font-size:.9rem}.spotify-search-row button{padding:9px 12px;border-radius:20px}
+    .spotify-tabs{display:flex;justify-content:space-between;gap:8px;color:#aaa;font-size:.72rem;margin:8px 0}.spotify-tabs a{color:#1ed760;text-decoration:none;white-space:nowrap}
+    .spotify-results{display:grid;grid-template-columns:1fr;gap:7px;margin:10px 0;max-height:250px;overflow:auto}
+    .spotify-result{display:flex;gap:11px;align-items:center;text-align:left;background:#202020;border:0;border-radius:8px;padding:8px;color:#fff;cursor:pointer;min-width:0;width:100%}.spotify-result:hover{background:#303030}.spotify-result img{width:48px;height:48px;object-fit:cover;border-radius:5px;background:#333;flex:none}.spotify-result span{min-width:0}.spotify-result b,.spotify-result small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spotify-result b{font-size:.84rem}.spotify-result small{color:#aaa;font-size:.72rem;margin-top:4px}
+    .spotify-frame{display:none;margin-top:10px;border-radius:10px;overflow:hidden;background:#202020}.spotify-frame.show{display:block}.spotify-frame iframe{display:block;width:100%;height:152px;border:0}.spotify-bottom{display:flex;justify-content:space-between;align-items:center;color:#aaa;font-size:.7rem;margin-top:10px}.spotify-bottom button{font-size:.72rem;padding:6px 9px;border-radius:7px}
+    @media(max-width:600px){.spotify-launcher{right:12px;bottom:12px}.spotify-panel{right:8px;bottom:8px;width:calc(100vw - 16px);max-height:calc(100vh - 16px)}.spotify-search-row{grid-template-columns:1fr 1fr}.spotify-search-row input{grid-column:1/-1}}
 
     /* Rodapé discreto */
     .footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
@@ -225,51 +223,30 @@
     </div>
 
 
-    <section class="audio-panel">
-      <div class="audio-head">
-        <strong>♫ Central de trilhas e sons dos Vingadores</strong>
-        <span class="badge inf">Player independente</span>
+    <button id="spotify-launcher" class="spotify-launcher" type="button" aria-expanded="false">
+      <span class="spotify-mark">●</span><span>Spotify</span><span class="spotify-launcher-sub">Abrir player</span>
+    </button>
+    <section class="spotify-panel" id="spotify-panel" aria-label="Spotify integrado">
+      <div class="spotify-topbar">
+        <div class="spotify-brand"><span class="spotify-mark">●</span><div><b>Spotify</b><small>Sua música, sem sair da maratona</small></div></div>
+        <div class="spotify-window-actions"><button id="spotify-minimize" type="button" title="Minimizar">—</button><button id="spotify-close" type="button" title="Fechar">×</button></div>
       </div>
-      <div class="audio-controls">
-        <select id="audio-track" aria-label="Escolher trilha">
-          <option value="">Escolha uma trilha da pasta sons</option>
-          <option value="sons/vingadores-tema.mp3">Tema dos Vingadores</option>
-          <option value="sons/avengers-assemble.mp3">Avengers Assemble</option>
-          <option value="sons/iron-man.mp3">Tema do Homem de Ferro</option>
-          <option value="sons/endgame.mp3">Trilha épica / Ultimato</option>
-          <option value="sons/vingadores-dramatico.mp3">Trilha dramática</option>
-          <option value="sons/vingadores-acao.mp3">Trilha de ação</option>
-          <option value="sons/ambiente.mp3">Som ambiente</option>
-        </select>
-        <label class="audio-upload">＋ Adicionar áudio do computador<input id="audio-files" type="file" accept="audio/*" multiple></label>
-        <audio id="marvel-audio" controls preload="none"></audio>
-      </div>
-      <p class="audio-note">O vídeo de fundo permanece exatamente como está. Para usar arquivos próprios, coloque-os na pasta <b>sons</b> com os nomes indicados, ou use “Adicionar áudio do computador”. O player toca uma faixa por vez e não altera o volume do vídeo.</p>
-    </section>
-
-    <section class="spotify-panel" id="spotify-panel">
-      <div class="audio-head"><strong>♫ Spotify — trilha sonora da maratona</strong><span class="badge doom">Spotify conectado ao site</span></div>
-      <p class="spotify-note">Entre com sua conta para pesquisar músicas, artistas, álbuns e playlists. Selecione um resultado para abrir o player incorporado aqui.</p>
       <div class="spotify-auth-row">
         <button class="spotify-load" id="spotify-login" type="button">Entrar com Spotify</button>
         <button id="spotify-logout" type="button" hidden>Desconectar</button>
-        <span class="spotify-status" id="spotify-status" aria-live="polite">Não conectado.</span>
+        <span class="spotify-status" id="spotify-status" aria-live="polite">Conecte sua conta Spotify.</span>
       </div>
       <div id="spotify-library" hidden>
         <div class="spotify-search-row">
-          <input id="spotify-search" type="search" placeholder="Pesquisar música, artista, álbum ou playlist..." aria-label="Pesquisar no Spotify">
+          <input id="spotify-search" type="search" placeholder="O que você quer ouvir?" aria-label="Pesquisar no Spotify">
           <button class="spotify-load" id="spotify-search-btn" type="button">Pesquisar</button>
-          <button id="spotify-my-playlists" type="button">Minhas playlists</button>
+          <button id="spotify-my-playlists" type="button">Sua biblioteca</button>
         </div>
+        <div class="spotify-tabs"><span>Buscar músicas, artistas, álbuns e playlists</span><a href="https://open.spotify.com/" target="_blank" rel="noopener">Abrir Spotify ↗</a></div>
         <div class="spotify-results" id="spotify-results"></div>
       </div>
-      <div class="spotify-form" style="margin-top:12px">
-        <input id="spotify-url" type="url" inputmode="url" placeholder="Ou cole um link de música / álbum / playlist" aria-label="Link do Spotify">
-        <button class="spotify-load" id="spotify-load" type="button">Abrir link</button>
-        <button id="spotify-clear" type="button">Limpar player</button>
-      </div>
       <div class="spotify-frame" id="spotify-frame" aria-live="polite"></div>
-      <p class="spotify-note">A reprodução ocorre no player oficial do Spotify. Algumas faixas podem exigir login ou Premium, conforme as regras do Spotify. O vídeo de Doomsday e o player de áudio local continuam independentes.</p>
+      <div class="spotify-bottom"><span>Player oficial Spotify</span><button id="spotify-clear" type="button">Limpar reprodução</button></div>
     </section>
 
     <div class="box">
@@ -424,7 +401,7 @@
     async function spotifyApi(path){
       const token=await spotifyAccessToken();if(!token)throw new Error("Sua sessão expirou. Entre novamente no Spotify.");
       const res=await fetch("https://api.spotify.com/v1/"+path,{headers:{Authorization:"Bearer "+token}});
-      const data=await res.json();if(!res.ok)throw new Error(data.error?.message||"Não foi possível consultar o Spotify.");return data;
+      const data=await res.json().catch(()=>({}));if(!res.ok){const msg=data.error?.message||data.error_description||res.statusText||"Erro desconhecido";throw new Error(`Spotify API (${res.status}): ${msg}`);}return data;
     }
     function showSpotifyEmbed(rawUrl,save=true){
       let u;try{u=new URL(rawUrl.trim());}catch{alert("Cole um link válido do Spotify.");return;}
@@ -449,17 +426,24 @@
     async function spotifySearch(){
       const term=document.getElementById("spotify-search").value.trim();if(!term){setSpotifyStatus("Digite o que deseja pesquisar.");return;}
       spotifyResults.innerHTML="Buscando...";
-      try{const data=await spotifyApi("search?"+new URLSearchParams({q:term,type:"track,album,artist,playlist",limit:"8"}));spotifyResults.innerHTML="";
-        for(const [key,label] of [["tracks","Música"],["albums","Álbum"],["artists","Artista"],["playlists","Playlist"]]){for(const item of (data[key]?.items||[])){spotifyResults.appendChild(spotifyResultCard(item,label));}}
-        if(!spotifyResults.children.length)spotifyResults.textContent="Nenhum resultado encontrado.";else setSpotifyStatus("Selecione um resultado para abrir no player.");
-      }catch(e){spotifyResults.textContent="";setSpotifyStatus(e.message);}
+      try{const params=new URLSearchParams({q:term,type:"track,album,artist,playlist",limit:"10",market:"BR"});const data=await spotifyApi("search?"+params);spotifyResults.innerHTML="";
+        const groups=[["tracks","Música"],["albums","Álbum"],["artists","Artista"],["playlists","Playlist"]];
+        for(const [key,label] of groups){const items=data[key]?.items||[];for(const item of items)spotifyResults.appendChild(spotifyResultCard(item,label));}
+        if(!spotifyResults.children.length){spotifyResults.textContent="O Spotify respondeu, mas não retornou resultados. Tente outro termo.";setSpotifyStatus("Busca concluída sem resultados.");}else setSpotifyStatus("Resultados encontrados. Escolha um item para carregar no player.");
+      }catch(e){spotifyResults.innerHTML="";const msg=document.createElement("p");msg.className="spotify-status";msg.textContent=e.message+". Confira se seu usuário está autorizado no painel Spotify Developer e tente sair/entrar novamente.";spotifyResults.appendChild(msg);setSpotifyStatus("Não foi possível pesquisar no catálogo.");}
     }
     async function spotifyMyPlaylists(){
       spotifyResults.textContent="Carregando suas playlists...";
       try{const data=await spotifyApi("me/playlists?limit=50");spotifyResults.innerHTML="";for(const item of data.items||[])spotifyResults.appendChild(spotifyResultCard(item,"Playlist"));if(!spotifyResults.children.length)spotifyResults.textContent="Nenhuma playlist disponível.";else setSpotifyStatus("Suas playlists. Clique em uma para abrir.");}
-      catch(e){spotifyResults.textContent="";setSpotifyStatus(e.message);}
+      catch(e){spotifyResults.textContent=e.message;setSpotifyStatus("Falha ao carregar biblioteca.");}
     }
-    function updateSpotifyAuthUI(){const connected=!!getSpotifyTokens();spotifyLibrary.hidden=!connected;document.getElementById("spotify-login").hidden=connected;document.getElementById("spotify-logout").hidden=!connected;if(connected)setSpotifyStatus("Conectado. Pesquise ou carregue suas playlists.");}
+    function updateSpotifyAuthUI(){const connected=!!getSpotifyTokens();spotifyLibrary.hidden=!connected;document.getElementById("spotify-login").hidden=connected;document.getElementById("spotify-logout").hidden=!connected;if(connected)setSpotifyStatus("Conta conectada. A pesquisa será validada ao consultar o catálogo.");}
+    const spotifyPanel=document.getElementById("spotify-panel"), spotifyLauncher=document.getElementById("spotify-launcher");
+    function openSpotifyPanel(){spotifyPanel.classList.add("open");spotifyLauncher.hidden=true;}
+    function closeSpotifyPanel(){spotifyPanel.classList.remove("open");spotifyLauncher.hidden=false;}
+    spotifyLauncher.addEventListener("click",openSpotifyPanel);
+    document.getElementById("spotify-minimize").addEventListener("click",closeSpotifyPanel);
+    document.getElementById("spotify-close").addEventListener("click",closeSpotifyPanel);
     document.getElementById("spotify-login").addEventListener("click",spotifyLogin);
     document.getElementById("spotify-logout").addEventListener("click",()=>{sessionStorage.removeItem(spotifyTokenKey);updateSpotifyAuthUI();spotifyResults.innerHTML="";setSpotifyStatus("Desconectado.");});
     document.getElementById("spotify-search-btn").addEventListener("click",spotifySearch);
